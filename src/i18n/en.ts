@@ -34,13 +34,12 @@ export const en = {
     mockMonthLabel: "December 2026",
   },
   problem: {
-    heading: "One admin plus a Google Sheet. One slipped queue hurts the whole rental.",
-    lead: "Most small rental shops run on one person answering page chats, updating spreadsheets, packing parcels, and handling laundry. Once bookings pick up, dates slip fast.",
+    heading: "One admin, one Google Sheet.",
     pain1Title: "Accidental double bookings",
-    pain1Body: "Jumping between page chats and spreadsheet tabs makes it one missed row away from booking the same costume twice.",
-    pain2Title: "Bookings packed too close to clean",
-    pain2Body: "A costume returns yesterday and ships again today, leaving no buffer to wash, inspect, or ship on time.",
-    closing: "CosQueue replaces the spreadsheet with a dedicated queue for every costume and every ship/return day, without moving customers off your own page.",
+    pain1Body: "Juggling chats and sheet tabs makes overlapping dates easy to miss.",
+    pain2Title: "No time left to clean",
+    pain2Body: "A costume returns right before the next shipment goes out.",
+    closing: "CosQueue replaces the sheet so every costume and date stays clear.",
   },
   features: {
     heading: "What CosQueue handles for your shop",
@@ -63,7 +62,7 @@ export const en = {
       shotAlt: "Preview of the CosQueue costume queue calendar highlighting shipping day, booked days, return day, and cleaning-buffer warning",
       mockSubtitle: "2-day cleaning buffer after return",
       mockWarnBadge: "Inside cleaning buffer",
-      mockWarnDetail: "Previous return Nov 12 · 2-day buffer (13–14) · New booking starts Nov 13",
+      mockWarnDetail: "Returns 11 Dec · 2-day buffer (12–13) · New booking starts 12 Dec",
     },
     shipReturn: {
       title: "Shipping and return days visible at a glance",
@@ -78,7 +77,11 @@ export const en = {
   },
   publicShop: {
     heading: "Customers check free dates themselves",
-    body: "Your shop gets a public page where customers open any costume's availability calendar without creating an account. They see open vs. booked dates clearly, then tap straight into your page chat to book.",
+    points: [
+      "No account needed",
+      "Open and booked dates at a glance",
+      "Tap straight into your page chat to book",
+    ],
     demoLink: "See an example",
     renterHint: "Looking to rent a costume?",
     renterLink: "Open CosQueue",
@@ -93,19 +96,19 @@ export const en = {
     items: [
       {
         title: "No commission",
-        body: "CosQueue takes zero cut from your rentals. Every baht stays with your shop.",
+        body: "Every baht stays with your shop.",
       },
       {
         title: "No payments handled",
-        body: "Customers pay deposits and rental fees directly to you. CosQueue stays strictly a queue tracker.",
+        body: "Customers pay deposits and rent directly to you.",
       },
       {
-        title: "Customers stay in your Facebook & Instagram chats",
-        body: "Keep your existing page chats, customer relationships, and booking workflow untouched.",
+        title: "Keep your Facebook & IG chats",
+        body: "Your customer chats stay on your own page.",
       },
       {
-        title: "Free during the invite-only launch",
-        body: "Early access is invite-only and free while we onboard our first shops. If paid plans arrive later, we will give advance notice with no surprise charges.",
+        title: "Free during invite-only launch",
+        body: "No fees now; advance notice before any future plans.",
       },
     ],
   },

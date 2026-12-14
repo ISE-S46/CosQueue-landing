@@ -224,33 +224,39 @@ p {
   background: rgba(91, 63, 217, 0.28);
 }
 
-/* Language switch */
+/* Language switch — compact pill matching the real CosQueue navbar */
 .lang-switch {
   display: inline-flex;
   align-items: center;
-  padding: 0.2rem;
+  padding: 2px;
   border-radius: 999px;
   border: 1px solid rgba(255, 255, 255, 0.14);
   background: rgba(255, 255, 255, 0.06);
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
 }
 
 .lang-switch__item {
-  min-height: 2.25rem;
-  min-width: 2.25rem;
-  padding: 0.35rem 0.65rem;
+  position: relative;
+  height: 1.65rem;
+  padding: 0 0.65rem;
   border-radius: 999px;
   border: 0;
   background: transparent;
   font: inherit;
   cursor: pointer;
   color: var(--app-muted);
-  line-height: 1.2;
+  line-height: 1;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   transition: color 150ms ease, background-color 150ms ease;
+}
+
+.lang-switch__item::after {
+  content: "";
+  position: absolute;
+  inset: -0.45rem -0.15rem;
 }
 
 .lang-switch__item:hover {
@@ -565,6 +571,57 @@ p {
   background: var(--app-card);
   border-color: var(--app-border);
   color: var(--app-fg);
+}
+
+.status-pill--filter {
+  font: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+}
+
+.status-pill--filter:hover {
+  border-color: rgba(255, 255, 255, 0.35);
+}
+
+.status-pill--filter[aria-pressed="true"] {
+  border-color: currentColor;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.app-cal-grid[data-active-filter] .app-cal-day {
+  opacity: 0.28;
+  transition: opacity 160ms ease;
+}
+
+.app-cal-grid[data-active-filter="booked"] .app-cal-day--booked,
+.app-cal-grid[data-active-filter="ship"] .app-cal-day--ship,
+.app-cal-grid[data-active-filter="return"] .app-cal-day--return {
+  opacity: 1;
+}
+
+.app-public-legend {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding-top: 0.15rem;
+  font-size: 0.8rem;
+  color: var(--app-muted);
+}
+
+.app-public-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.status-dot--free {
+  background: var(--st-free-dot);
+}
+
+.status-dot--booked {
+  background: var(--st-booked-dot);
 }
 
 .app-filter-row {
@@ -926,59 +983,75 @@ p {
 
 .problem-grid {
   display: grid;
-  grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
-  gap: clamp(2rem, 5vw, 4.5rem);
-  align-items: start;
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.problem-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
 }
 
 .problem-title {
-  font-size: clamp(1.85rem, 3.3vw, 2.65rem);
+  font-size: clamp(1.85rem, 3.3vw, 2.6rem);
   font-weight: 800;
   color: var(--ink);
-}
-
-.problem-right {
-  display: flex;
-  flex-direction: column;
-  gap: 1.5rem;
-}
-
-.problem-lead {
-  font-size: 1.08rem;
-  color: var(--ink-muted);
-  max-width: 56ch;
 }
 
 .pain-columns {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.5rem;
-  padding-block: 1.35rem;
-  border-block: 1px solid var(--border);
+  gap: 1.15rem;
 }
 
-.pain-item {
+.pain-card {
+  padding: 1.35rem;
+  border-radius: var(--radius-md);
+  background: var(--bg);
+  border: 1px solid var(--border);
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 
-.pain-item strong {
-  font-size: 1.02rem;
+.pain-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.35rem;
+  height: 2.35rem;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.2rem;
+}
+
+.pain-icon--danger {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.pain-icon--warn {
+  background: #fef3c7;
+  color: #b45309;
+}
+
+.pain-card strong {
+  font-size: 1.04rem;
   font-weight: 800;
   color: var(--ink);
 }
 
-.pain-item span {
-  font-size: 0.95rem;
+.pain-card span {
+  font-size: 0.94rem;
   color: var(--ink-muted);
 }
 
 .problem-closing {
-  font-size: 1.06rem;
-  font-weight: 700;
-  color: var(--ink);
-  max-width: 56ch;
+  font-size: 1.04rem;
+  font-weight: 600;
+  color: var(--ink-muted);
+  max-width: 42ch;
 }
 
 /* ==========================================================================
@@ -1069,6 +1142,30 @@ p {
   font-size: 1.06rem;
   color: #cdc7e8;
   max-width: 48ch;
+}
+
+.public-checklist {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.public-checklist li {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.65rem;
+  font-size: 1.12rem;
+  font-weight: 600;
+  color: #f0edff;
+}
+
+.public-checklist svg {
+  flex-shrink: 0;
+  margin-top: 0.2rem;
+  color: var(--st-free-dot);
 }
 
 .renter-signpost {
@@ -1441,9 +1538,8 @@ p {
   }
 
   .lang-switch__item {
-    min-height: 2.15rem;
-    min-width: 2rem;
-    padding: 0.2rem 0.42rem;
+    height: 1.55rem;
+    padding: 0 0.5rem;
   }
 
   .app-card-grid,

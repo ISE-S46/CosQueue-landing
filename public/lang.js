@@ -39,6 +39,9 @@
     const q1Start = new Date(year, month, thu1);
     const q1End = new Date(year, month, thu1 + 8);
 
+    const buf1 = new Date(year, month, thu1 + 9);
+    const buf2 = new Date(year, month, thu1 + 10);
+
     const thu2 = thu1 + 14;
     const q2Start = new Date(year, month, thu2);
     const q2End = new Date(year, month, thu2 + 8);
@@ -59,6 +62,8 @@
     const dayMs = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
     const q1S = dayMs(q1Start);
     const q1E = dayMs(q1End);
+    const b1Ms = dayMs(buf1);
+    const b2Ms = dayMs(buf2);
     const q2S = dayMs(q2Start);
     const q2E = dayMs(q2End);
 
@@ -94,6 +99,14 @@
           : `Overlaps existing queue (${span}). Booking rejected.`;
     });
 
+    document.querySelectorAll("[data-dyn-buffer-warn]").forEach((el) => {
+      const l = el.dataset.dynBufferWarn;
+      el.textContent =
+        l === "th"
+          ? `คิวเดิมรับชุดคืนวันที่ ${q1End.getDate()} · พักซัก ${buf1.getDate()}–${buf2.getDate()} · คิวใหม่เริ่ม ${buf1.getDate()}`
+          : `Returns ${q1End.getDate()} ${monthShort(l, q1End)} · 2-day buffer (${buf1.getDate()}–${buf2.getDate()}) · New booking starts ${buf1.getDate()} ${monthShort(l, buf1)}`;
+    });
+
     document.querySelectorAll("[data-dyn-selected-date]").forEach((el) => {
       const l = el.dataset.dynSelectedDate;
       el.textContent = `${q2End.getDate()} ${monthLong(l, q2End)} ${q2End.getFullYear()}`;
@@ -117,14 +130,12 @@
         return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
       }
       if (kind === "buffer") {
-        if (!inCurrentMonth) return "app-cal-day app-cal-day--muted";
-        const d = cellDate.getDate();
-        if (d === 10) return "app-cal-day app-cal-day--ship";
-        if (d === 11) return "app-cal-day app-cal-day--booked";
-        if (d === 12) return "app-cal-day app-cal-day--return";
-        if (d === 13) return "app-cal-day app-cal-day--conflict";
-        if (d === 14) return "app-cal-day app-cal-day--buffer";
-        return "app-cal-day";
+        if (t === q1S) return "app-cal-day app-cal-day--ship";
+        if (t > q1S && t < q1E) return "app-cal-day app-cal-day--booked";
+        if (t === q1E) return "app-cal-day app-cal-day--return";
+        if (t === b1Ms) return "app-cal-day app-cal-day--conflict";
+        if (t === b2Ms) return "app-cal-day app-cal-day--buffer";
+        return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
       }
       return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
     }
@@ -172,9 +183,31 @@
   hydrateDynamicCalendars();
 
   document.addEventListener("click", (event) => {
-    const target = event.target instanceof Element ? event.target.closest("[data-set-lang]") : null;
-    if (!target) return;
-    const next = target.dataset.setLang === "en" ? "en" : "th";
-    applyLang(next, true);
+    const langBtn = event.target instanceof Element ? event.target.closest("[data-set-lang]") : null;
+    if (langBtn) {
+      const next = langBtn.dataset.setLang === "en" ? "en" : "th";
+      applyLang(next, true);
+      return;
+    }
+
+    const filterBtn = event.target instanceof Element ? event.target.closest("[data-cal-filter]") : null;
+    if (filterBtn) {
+      const card = filterBtn.closest(".hero-calendar-card");
+      const grid = card?.querySelector('[data-dyn-cal="hero"]');
+      if (!card || !grid) return;
+
+      const value = filterBtn.dataset.calFilter;
+      const isAlreadyActive = grid.dataset.activeFilter === value;
+
+      if (isAlreadyActive) {
+        delete grid.dataset.activeFilter;
+      } else {
+        grid.dataset.activeFilter = value;
+      }
+
+      card.querySelectorAll("[data-cal-filter]").forEach((btn) => {
+        btn.setAttribute("aria-pressed", String(!isAlreadyActive && btn.dataset.calFilter === value));
+      });
+    }
   });
 })();
