@@ -157,4 +157,10 @@ export const en = {
     lastUpdated: "Last updated",
     versionLabel: "Version",
   },
+  notFound: {
+    pageTitle: "Page not found | CosQueue",
+    heading: "Page not found",
+    body: "This link may be mistyped or moved. Head back to the home page or jump straight to CosQueue.",
+    backHome: "Back to home",
+  },
 } satisfies Copy;

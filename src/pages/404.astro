@@ -1,0 +1,40 @@
+---
+import Base from "../layouts/Base.astro";
+import { th } from "../i18n/th";
+import { en } from "../i18n/en";
+import { appUrl } from "../lib/links";
+---
+
+<Base titleTh={th.notFound.pageTitle} titleEn={en.notFound.pageTitle}>
+  <section class="band-not-found">
+    <div class="container not-found-inner">
+      <p class="not-found-code" aria-hidden="true">404</p>
+      <div data-lang-view="th">
+        <h1 class="not-found-title">{th.notFound.heading}</h1>
+        <p class="not-found-body">{th.notFound.body}</p>
+        <div class="not-found-actions">
+          <a class="btn-primary" href="/">{th.notFound.backHome}</a>
+          <a class="btn-outline-light" href={appUrl()}>
+            {th.nav.openApp}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+      <div data-lang-view="en">
+        <h1 class="not-found-title">{en.notFound.heading}</h1>
+        <p class="not-found-body">{en.notFound.body}</p>
+        <div class="not-found-actions">
+          <a class="btn-primary" href="/">{en.notFound.backHome}</a>
+          <a class="btn-outline-light" href={appUrl()}>
+            {en.nav.openApp}
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</Base>

@@ -155,6 +155,12 @@ export const th = {
     lastUpdated: "อัปเดตล่าสุด",
     versionLabel: "เวอร์ชัน",
   },
+  notFound: {
+    pageTitle: "ไม่พบหน้านี้ | CosQueue",
+    heading: "ไม่พบหน้าที่คุณต้องการ",
+    body: "ลิงก์นี้อาจพิมพ์ผิด หรือถูกย้ายไปแล้ว กลับไปหน้าแรกเพื่อดูรายละเอียด CosQueue หรือเปิดแอปได้เลย",
+    backHome: "กลับหน้าแรก",
+  },
 };
 
 export type Copy = typeof th;

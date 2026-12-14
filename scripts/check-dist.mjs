@@ -13,6 +13,7 @@ const pages = [
   { file: "index.html", kind: "landing" },
   { file: "terms.html", kind: "legal" },
   { file: "privacy.html", kind: "legal" },
+  { file: "404.html", kind: "not-found" },
 ];
 
 const allowedInternalHrefs = new Set([
@@ -21,6 +22,8 @@ const allowedInternalHrefs = new Set([
   "/terms",
   "/privacy",
   "/favicon.svg",
+  "/favicon-32x32.png",
+  "/apple-touch-icon.png",
 ]);
 
 const allowedExternalHrefs = new Set([

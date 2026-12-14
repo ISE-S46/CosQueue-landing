@@ -1742,6 +1742,59 @@ p {
 }
 
 /* ==========================================================================
+   Custom 404 page
+   ========================================================================== */
+
+.band-not-found {
+  position: relative;
+  min-height: clamp(26rem, 62vh, 38rem);
+  display: flex;
+  align-items: center;
+  padding-block: clamp(4rem, 9vw, 6.5rem);
+  background-color: #161428;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
+  color: #ffffff;
+}
+
+.not-found-inner {
+  max-width: 38rem;
+}
+
+.not-found-code {
+  margin: 0 0 0.5rem;
+  font-size: clamp(3.5rem, 8vw, 5.25rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--brand-bright);
+}
+
+.not-found-title {
+  margin: 0 0 0.9rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.35rem);
+  font-weight: 800;
+  line-height: 1.2;
+  color: #ffffff;
+}
+
+.not-found-body {
+  margin: 0 0 1.85rem;
+  font-size: 1.02rem;
+  line-height: 1.7;
+  color: #b7b5cc;
+}
+
+.not-found-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* ==========================================================================
    Motion choreography & interactive UI gimmicks
    ========================================================================== */
 
