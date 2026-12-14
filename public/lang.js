@@ -33,59 +33,89 @@
     const prevMonthDays = new Date(year, month, 0).getDate();
     const totalCells = firstDow + daysInMonth > 35 ? 42 : 35;
 
-    const localeOf = (lang) => (lang === "th" ? "th-TH-u-ca-gregory" : "en-US");
-    const monthLong = (lang) =>
-      new Intl.DateTimeFormat(localeOf(lang), { month: "long" }).format(new Date(year, month, 1));
-    const monthShort = (lang) =>
-      new Intl.DateTimeFormat(localeOf(lang), { month: "short" }).format(new Date(year, month, 1));
+    // Two realistic queues in the current month: each ships Thursday, returns next Friday (+8 days).
+    const firstThu = 1 + ((4 - firstDow + 7) % 7);
+    const q1 = { ship: firstThu, ret: firstThu + 8 };
+    const q2 = { ship: firstThu + 14, ret: firstThu + 22 };
 
-    const fmtFull = (lang) => `${monthLong(lang)} ${year}`;
-    const fmtDate = (lang, day) => `${day} ${monthShort(lang)} ${year}`;
+    const localeOf = (lang) => (lang === "th" ? "th-TH-u-ca-gregory" : "en-US");
+    const fmtMonthLong = (lang, d) =>
+      new Intl.DateTimeFormat(localeOf(lang), { month: "long" }).format(d);
+    const fmtMonthShort = (lang, d) =>
+      new Intl.DateTimeFormat(localeOf(lang), { month: "short" }).format(d);
+    const fmtDate = (lang, dayOffset) => {
+      const d = new Date(year, month, dayOffset);
+      return `${d.getDate()} ${fmtMonthShort(lang, d)} ${d.getFullYear()}`;
+    };
+
+    const thisMonthDate = new Date(year, month, 1);
 
     document.querySelectorAll("[data-dyn-month]").forEach((el) => {
-      el.textContent = fmtFull(el.dataset.dynMonth);
+      const l = el.dataset.dynMonth;
+      el.textContent = `${fmtMonthLong(l, thisMonthDate)} ${year}`;
     });
 
-    document.querySelectorAll("[data-dyn-range]").forEach((el) => {
-      const l = el.dataset.dynRange;
-      el.textContent = `${fmtDate(l, 18)} - ${fmtDate(l, 21)}`;
+    document.querySelectorAll("[data-dyn-range-1]").forEach((el) => {
+      const l = el.dataset.dynRange1;
+      el.textContent = `${fmtDate(l, q1.ship)} - ${fmtDate(l, q1.ret)}`;
     });
 
+    document.querySelectorAll("[data-dyn-range-2]").forEach((el) => {
+      const l = el.dataset.dynRange2;
+      el.textContent = `${fmtDate(l, q2.ship)} - ${fmtDate(l, q2.ret)}`;
+    });
+
+    // Overlap example: attempts to ship 2 days before q1 returns
+    const overlapShip = q1.ret - 2;
+    const overlapRet = overlapShip + 8;
     document.querySelectorAll("[data-dyn-attempt-ship]").forEach((el) => {
-      el.textContent = fmtDate(el.dataset.dynAttemptShip, 20);
+      el.textContent = fmtDate(el.dataset.dynAttemptShip, overlapShip);
     });
-
     document.querySelectorAll("[data-dyn-attempt-return]").forEach((el) => {
-      el.textContent = fmtDate(el.dataset.dynAttemptReturn, 22);
+      el.textContent = fmtDate(el.dataset.dynAttemptReturn, overlapRet);
     });
-
     document.querySelectorAll("[data-dyn-overlap-err]").forEach((el) => {
       const l = el.dataset.dynOverlapErr;
-      const m = monthShort(l);
+      const m = fmtMonthShort(l, thisMonthDate);
       el.textContent =
         l === "th"
-          ? `ช่วงวันที่ทับกับคิวเดิม (18–21 ${m}) ไม่สามารถบันทึกซ้อนได้`
-          : `Overlaps existing queue (18–21 ${m}). Booking rejected.`;
+          ? `ช่วงวันที่ทับกับคิวเดิม (${q1.ship}–${q1.ret} ${m}) ไม่สามารถบันทึกซ้อนได้`
+          : `Overlaps existing queue (${q1.ship}–${q1.ret} ${m}). Booking rejected.`;
+    });
+
+    // Cleaning buffer example: 2 days after q1 return (ret+1 conflict, ret+2 buffer)
+    const buf1 = q1.ret + 1;
+    const buf2 = q1.ret + 2;
+    document.querySelectorAll("[data-dyn-buffer-warn]").forEach((el) => {
+      const l = el.dataset.dynBufferWarn;
+      el.textContent =
+        l === "th"
+          ? `คิวเดิมรับชุดคืนวันที่ ${q1.ret} · พักซัก ${buf1}–${buf2} · คิวใหม่เริ่ม ${buf1}`
+          : `Previous return ${q1.ret} · 2-day buffer (${buf1}–${buf2}) · New booking starts ${buf1}`;
     });
 
     document.querySelectorAll("[data-dyn-selected-date]").forEach((el) => {
       const l = el.dataset.dynSelectedDate;
-      el.textContent = `21 ${monthLong(l)} ${year}`;
+      el.textContent = `${q1.ret} ${fmtMonthLong(l, thisMonthDate)} ${year}`;
     });
 
-    function dayClass(kind, d) {
+    function dayClass(kind, dayNum) {
       if (kind === "hero") {
-        if (d === 18) return "app-cal-day app-cal-day--ship";
-        if (d === 19 || d === 20) return "app-cal-day app-cal-day--booked";
-        if (d === 21) return "app-cal-day app-cal-day--return";
+        if (dayNum === q1.ship || dayNum === q2.ship) return "app-cal-day app-cal-day--ship";
+        if (dayNum === q1.ret || dayNum === q2.ret) return "app-cal-day app-cal-day--return";
+        if ((dayNum > q1.ship && dayNum < q1.ret) || (dayNum > q2.ship && dayNum < q2.ret)) {
+          return "app-cal-day app-cal-day--booked";
+        }
       } else if (kind === "buffer") {
-        if (d === 10) return "app-cal-day app-cal-day--ship";
-        if (d === 11) return "app-cal-day app-cal-day--booked";
-        if (d === 12) return "app-cal-day app-cal-day--return";
-        if (d === 13) return "app-cal-day app-cal-day--conflict";
-        if (d === 14) return "app-cal-day app-cal-day--buffer";
+        if (dayNum === q1.ship) return "app-cal-day app-cal-day--ship";
+        if (dayNum > q1.ship && dayNum < q1.ret) return "app-cal-day app-cal-day--booked";
+        if (dayNum === q1.ret) return "app-cal-day app-cal-day--return";
+        if (dayNum === buf1) return "app-cal-day app-cal-day--conflict";
+        if (dayNum === buf2) return "app-cal-day app-cal-day--buffer";
       } else if (kind === "public") {
-        if (d >= 18 && d <= 21) return "app-cal-day app-cal-day--booked";
+        if ((dayNum >= q1.ship && dayNum <= q1.ret) || (dayNum >= q2.ship && dayNum <= q2.ret)) {
+          return "app-cal-day app-cal-day--booked";
+        }
       }
       return "app-cal-day";
     }
@@ -113,7 +143,8 @@
           s.className = "app-cal-day app-cal-day--muted";
           s.textContent = String(prevMonthDays + dayNum);
         } else if (dayNum > daysInMonth) {
-          s.className = "app-cal-day app-cal-day--muted";
+          const cls = dayClass(kind, dayNum);
+          s.className = cls === "app-cal-day" ? "app-cal-day app-cal-day--muted" : cls;
           s.textContent = String(dayNum - daysInMonth);
         } else {
           s.className = dayClass(kind, dayNum);

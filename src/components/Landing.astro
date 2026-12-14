@@ -18,23 +18,23 @@ const fallbackLead = [29, 30];
 const fallbackTrail = [1, 2];
 
 function heroDayClass(d: number): string {
-  if (d === 18) return "app-cal-day app-cal-day--ship";
-  if (d === 19 || d === 20) return "app-cal-day app-cal-day--booked";
-  if (d === 21) return "app-cal-day app-cal-day--return";
+  if (d === 3 || d === 17) return "app-cal-day app-cal-day--ship";
+  if (d === 11 || d === 25) return "app-cal-day app-cal-day--return";
+  if ((d > 3 && d < 11) || (d > 17 && d < 25)) return "app-cal-day app-cal-day--booked";
   return "app-cal-day";
 }
 
 function bufferDayClass(d: number): string {
-  if (d === 10) return "app-cal-day app-cal-day--ship";
-  if (d === 11) return "app-cal-day app-cal-day--booked";
-  if (d === 12) return "app-cal-day app-cal-day--return";
-  if (d === 13) return "app-cal-day app-cal-day--conflict";
-  if (d === 14) return "app-cal-day app-cal-day--buffer";
+  if (d === 3) return "app-cal-day app-cal-day--ship";
+  if (d > 3 && d < 11) return "app-cal-day app-cal-day--booked";
+  if (d === 11) return "app-cal-day app-cal-day--return";
+  if (d === 12) return "app-cal-day app-cal-day--conflict";
+  if (d === 13) return "app-cal-day app-cal-day--buffer";
   return "app-cal-day";
 }
 
 function publicDayClass(d: number): string {
-  if (d >= 18 && d <= 21) return "app-cal-day app-cal-day--booked";
+  if ((d >= 3 && d <= 11) || (d >= 17 && d <= 25)) return "app-cal-day app-cal-day--booked";
   return "app-cal-day";
 }
 ---
@@ -87,7 +87,11 @@ function publicDayClass(d: number): string {
         </div>
         <div class="app-booking-row">
           <span>{t.features.noDouble.mockExistingLabel}</span>
-          <strong data-dyn-range={langCode}>{t.features.noDouble.mockExistingRange}</strong>
+          <strong data-dyn-range-1={langCode}>{t.features.noDouble.mockExistingRange}</strong>
+        </div>
+        <div class="app-booking-row">
+          <span>{t.features.noDouble.mockExistingLabel}</span>
+          <strong data-dyn-range-2={langCode}>{t.features.noDouble.mockExistingRange2}</strong>
         </div>
       </div>
     </figure>
@@ -138,7 +142,7 @@ function publicDayClass(d: number): string {
 
             <div class="app-booking-row">
               <span>{t.features.noDouble.mockExistingLabel}</span>
-              <strong data-dyn-range={langCode}>{t.features.noDouble.mockExistingRange}</strong>
+              <strong data-dyn-range-1={langCode}>{t.features.noDouble.mockExistingRange}</strong>
             </div>
 
             <div class="app-form-pair">
@@ -194,7 +198,7 @@ function publicDayClass(d: number): string {
             </div>
 
             <div class="app-alert-warn">
-              <span>{t.features.tooClose.mockWarnDetail}</span>
+              <span data-dyn-buffer-warn={langCode}>{t.features.tooClose.mockWarnDetail}</span>
             </div>
           </div>
         </figure>
@@ -279,7 +283,11 @@ function publicDayClass(d: number): string {
 
         <div class="app-booking-row">
           <span>{t.publicShop.mockUpcoming}</span>
-          <strong data-dyn-range={langCode}>{t.publicShop.mockUpcomingRange}</strong>
+          <strong data-dyn-range-1={langCode}>{t.publicShop.mockUpcomingRange}</strong>
+        </div>
+        <div class="app-booking-row">
+          <span>{t.publicShop.mockUpcoming}</span>
+          <strong data-dyn-range-2={langCode}>{t.features.noDouble.mockExistingRange2}</strong>
         </div>
 
         <div class="app-messenger-btn">
