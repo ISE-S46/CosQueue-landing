@@ -40,9 +40,9 @@ function shopCalCount(d: number): string | null {
 }
 
 function closePreviewDayClass(d: number): string {
-  if (d === 12) return "app-cal-day app-cal-day--ship";
-  if (d >= 13 && d <= 18) return "app-cal-day app-cal-day--booked";
-  if (d === 19) return "app-cal-day app-cal-day--return";
+  if (d === 3 || d === 12) return "app-cal-day app-cal-day--ship";
+  if ((d >= 4 && d <= 10) || (d >= 13 && d <= 18)) return "app-cal-day app-cal-day--booked";
+  if (d === 11 || d === 19) return "app-cal-day app-cal-day--return";
   return "app-cal-day";
 }
 

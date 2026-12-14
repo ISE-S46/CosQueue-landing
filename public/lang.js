@@ -176,9 +176,9 @@
         return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
       }
       if (kind === "close") {
-        if (t === closeS) return "app-cal-day app-cal-day--ship";
-        if (t > closeS && t < closeE) return "app-cal-day app-cal-day--booked";
-        if (t === closeE) return "app-cal-day app-cal-day--return";
+        if (t === q1S || t === closeS) return "app-cal-day app-cal-day--ship";
+        if ((t > q1S && t < q1E) || (t > closeS && t < closeE)) return "app-cal-day app-cal-day--booked";
+        if (t === q1E || t === closeE) return "app-cal-day app-cal-day--return";
         return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
       }
       return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
