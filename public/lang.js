@@ -28,96 +28,105 @@
     const now = new Date();
     const year = now.getFullYear();
     const month = now.getMonth();
+    const todayDate = now.getDate();
     const firstDow = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const prevMonthDays = new Date(year, month, 0).getDate();
     const totalCells = firstDow + daysInMonth > 35 ? 42 : 35;
 
-    // Two realistic queues in the current month: each ships Thursday, returns next Friday (+8 days).
-    const firstThu = 1 + ((4 - firstDow + 7) % 7);
-    const q1 = { ship: firstThu, ret: firstThu + 8 };
-    const q2 = { ship: firstThu + 14, ret: firstThu + 22 };
+    // Two realistic rental queues: each ships on Thursday and returns next Friday (8 days later)
+    const thu1 = 1 + ((4 - firstDow + 7) % 7);
+    const q1Start = new Date(year, month, thu1);
+    const q1End = new Date(year, month, thu1 + 8);
+
+    const thu2 = thu1 + 14;
+    const q2Start = new Date(year, month, thu2);
+    const q2End = new Date(year, month, thu2 + 8);
+
+    const attemptStart = new Date(year, month, thu2 + 7);
+    const attemptEnd = new Date(year, month, thu2 + 15);
 
     const localeOf = (lang) => (lang === "th" ? "th-TH-u-ca-gregory" : "en-US");
-    const fmtMonthLong = (lang, d) =>
-      new Intl.DateTimeFormat(localeOf(lang), { month: "long" }).format(d);
-    const fmtMonthShort = (lang, d) =>
-      new Intl.DateTimeFormat(localeOf(lang), { month: "short" }).format(d);
-    const fmtDate = (lang, dayOffset) => {
-      const d = new Date(year, month, dayOffset);
-      return `${d.getDate()} ${fmtMonthShort(lang, d)} ${d.getFullYear()}`;
-    };
+    const monthLong = (lang, date) =>
+      new Intl.DateTimeFormat(localeOf(lang), { month: "long" }).format(date);
+    const monthShort = (lang, date) =>
+      new Intl.DateTimeFormat(localeOf(lang), { month: "short" }).format(date);
 
-    const thisMonthDate = new Date(year, month, 1);
+    const fmtDate = (lang, date) => `${date.getDate()} ${monthShort(lang, date)} ${date.getFullYear()}`;
+    const fmtRange = (lang, a, b) => `${fmtDate(lang, a)} - ${fmtDate(lang, b)}`;
+    const fmtMonthHeader = (lang) => `${monthLong(lang, new Date(year, month, 1))} ${year}`;
+
+    const dayMs = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
+    const q1S = dayMs(q1Start);
+    const q1E = dayMs(q1End);
+    const q2S = dayMs(q2Start);
+    const q2E = dayMs(q2End);
 
     document.querySelectorAll("[data-dyn-month]").forEach((el) => {
-      const l = el.dataset.dynMonth;
-      el.textContent = `${fmtMonthLong(l, thisMonthDate)} ${year}`;
+      el.textContent = fmtMonthHeader(el.dataset.dynMonth);
     });
 
-    document.querySelectorAll("[data-dyn-range-1]").forEach((el) => {
-      const l = el.dataset.dynRange1;
-      el.textContent = `${fmtDate(l, q1.ship)} - ${fmtDate(l, q1.ret)}`;
+    document.querySelectorAll("[data-dyn-q1]").forEach((el) => {
+      el.textContent = fmtRange(el.dataset.dynQ1, q1Start, q1End);
     });
 
-    document.querySelectorAll("[data-dyn-range-2]").forEach((el) => {
-      const l = el.dataset.dynRange2;
-      el.textContent = `${fmtDate(l, q2.ship)} - ${fmtDate(l, q2.ret)}`;
+    document.querySelectorAll("[data-dyn-q2]").forEach((el) => {
+      el.textContent = fmtRange(el.dataset.dynQ2, q2Start, q2End);
     });
 
-    // Overlap example: attempts to ship 2 days before q1 returns
-    const overlapShip = q1.ret - 2;
-    const overlapRet = overlapShip + 8;
     document.querySelectorAll("[data-dyn-attempt-ship]").forEach((el) => {
-      el.textContent = fmtDate(el.dataset.dynAttemptShip, overlapShip);
+      el.textContent = fmtDate(el.dataset.dynAttemptShip, attemptStart);
     });
+
     document.querySelectorAll("[data-dyn-attempt-return]").forEach((el) => {
-      el.textContent = fmtDate(el.dataset.dynAttemptReturn, overlapRet);
+      el.textContent = fmtDate(el.dataset.dynAttemptReturn, attemptEnd);
     });
+
     document.querySelectorAll("[data-dyn-overlap-err]").forEach((el) => {
       const l = el.dataset.dynOverlapErr;
-      const m = fmtMonthShort(l, thisMonthDate);
+      const span =
+        q2Start.getMonth() === q2End.getMonth()
+          ? `${q2Start.getDate()}–${q2End.getDate()} ${monthShort(l, q2Start)}`
+          : `${q2Start.getDate()} ${monthShort(l, q2Start)}–${q2End.getDate()} ${monthShort(l, q2End)}`;
       el.textContent =
         l === "th"
-          ? `ช่วงวันที่ทับกับคิวเดิม (${q1.ship}–${q1.ret} ${m}) ไม่สามารถบันทึกซ้อนได้`
-          : `Overlaps existing queue (${q1.ship}–${q1.ret} ${m}). Booking rejected.`;
-    });
-
-    // Cleaning buffer example: 2 days after q1 return (ret+1 conflict, ret+2 buffer)
-    const buf1 = q1.ret + 1;
-    const buf2 = q1.ret + 2;
-    document.querySelectorAll("[data-dyn-buffer-warn]").forEach((el) => {
-      const l = el.dataset.dynBufferWarn;
-      el.textContent =
-        l === "th"
-          ? `คิวเดิมรับชุดคืนวันที่ ${q1.ret} · พักซัก ${buf1}–${buf2} · คิวใหม่เริ่ม ${buf1}`
-          : `Previous return ${q1.ret} · 2-day buffer (${buf1}–${buf2}) · New booking starts ${buf1}`;
+          ? `ช่วงวันที่ทับกับคิวเดิม (${span}) ไม่สามารถบันทึกซ้อนได้`
+          : `Overlaps existing queue (${span}). Booking rejected.`;
     });
 
     document.querySelectorAll("[data-dyn-selected-date]").forEach((el) => {
       const l = el.dataset.dynSelectedDate;
-      el.textContent = `${q1.ret} ${fmtMonthLong(l, thisMonthDate)} ${year}`;
+      el.textContent = `${q2End.getDate()} ${monthLong(l, q2End)} ${q2End.getFullYear()}`;
     });
 
-    function dayClass(kind, dayNum) {
+    function dayClass(kind, cellDate, inCurrentMonth) {
+      const t = dayMs(cellDate);
       if (kind === "hero") {
-        if (dayNum === q1.ship || dayNum === q2.ship) return "app-cal-day app-cal-day--ship";
-        if (dayNum === q1.ret || dayNum === q2.ret) return "app-cal-day app-cal-day--return";
-        if ((dayNum > q1.ship && dayNum < q1.ret) || (dayNum > q2.ship && dayNum < q2.ret)) {
-          return "app-cal-day app-cal-day--booked";
-        }
-      } else if (kind === "buffer") {
-        if (dayNum === q1.ship) return "app-cal-day app-cal-day--ship";
-        if (dayNum > q1.ship && dayNum < q1.ret) return "app-cal-day app-cal-day--booked";
-        if (dayNum === q1.ret) return "app-cal-day app-cal-day--return";
-        if (dayNum === buf1) return "app-cal-day app-cal-day--conflict";
-        if (dayNum === buf2) return "app-cal-day app-cal-day--buffer";
-      } else if (kind === "public") {
-        if ((dayNum >= q1.ship && dayNum <= q1.ret) || (dayNum >= q2.ship && dayNum <= q2.ret)) {
-          return "app-cal-day app-cal-day--booked";
-        }
+        if (t === q1S || t === q2S) return "app-cal-day app-cal-day--ship";
+        if (t === q1E || t === q2E) return "app-cal-day app-cal-day--return";
+        if ((t > q1S && t < q1E) || (t > q2S && t < q2E)) return "app-cal-day app-cal-day--booked";
+        return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
       }
-      return "app-cal-day";
+      if (kind === "public") {
+        if ((t >= q1S && t <= q1E) || (t >= q2S && t <= q2E)) {
+          return inCurrentMonth ? "app-cal-day app-cal-day--booked" : "app-cal-day app-cal-day--booked app-cal-day--muted";
+        }
+        if (inCurrentMonth && cellDate.getDate() === todayDate) {
+          return "app-cal-day app-cal-day--today";
+        }
+        return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
+      }
+      if (kind === "buffer") {
+        if (!inCurrentMonth) return "app-cal-day app-cal-day--muted";
+        const d = cellDate.getDate();
+        if (d === 10) return "app-cal-day app-cal-day--ship";
+        if (d === 11) return "app-cal-day app-cal-day--booked";
+        if (d === 12) return "app-cal-day app-cal-day--return";
+        if (d === 13) return "app-cal-day app-cal-day--conflict";
+        if (d === 14) return "app-cal-day app-cal-day--buffer";
+        return "app-cal-day";
+      }
+      return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
     }
 
     document.querySelectorAll("[data-dyn-cal]").forEach((grid) => {
@@ -139,17 +148,12 @@
       for (let i = 0; i < totalCells; i++) {
         const s = document.createElement("span");
         const dayNum = i - firstDow + 1;
-        if (dayNum < 1) {
-          s.className = "app-cal-day app-cal-day--muted";
-          s.textContent = String(prevMonthDays + dayNum);
-        } else if (dayNum > daysInMonth) {
-          const cls = dayClass(kind, dayNum);
-          s.className = cls === "app-cal-day" ? "app-cal-day app-cal-day--muted" : cls;
-          s.textContent = String(dayNum - daysInMonth);
-        } else {
-          s.className = dayClass(kind, dayNum);
-          s.textContent = String(dayNum);
-        }
+        const cellDate = new Date(year, month, dayNum);
+        const inCurrentMonth = dayNum >= 1 && dayNum <= daysInMonth;
+        s.className = dayClass(kind, cellDate, inCurrentMonth);
+        s.textContent = String(
+          dayNum < 1 ? prevMonthDays + dayNum : dayNum > daysInMonth ? dayNum - daysInMonth : dayNum
+        );
         frag.appendChild(s);
       }
 

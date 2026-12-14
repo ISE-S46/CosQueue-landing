@@ -768,6 +768,30 @@ p {
   font-size: 0.8rem;
 }
 
+.app-upcoming {
+  padding-top: 0.85rem;
+  border-top: 1px solid var(--app-border);
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.app-upcoming-title {
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.app-upcoming-item {
+  padding: 0.65rem 0.85rem;
+  border-radius: 0.55rem;
+  background: var(--app-card);
+  border: 1px solid var(--app-border);
+  color: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 700;
+}
+
 .app-alert-danger {
   padding: 0.7rem 0.85rem;
   border-radius: 0.55rem;
