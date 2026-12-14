@@ -621,8 +621,16 @@ p {
   box-shadow: inset 0 0 0 1.5px var(--st-ship-dot);
 }
 
-.status-pill--bordered {
-  border-color: rgba(245, 158, 11, 0.45);
+.status-pill--ship.status-pill--bordered {
+  border-color: rgba(245, 158, 11, 0.48);
+}
+
+.status-pill--booked.status-pill--bordered {
+  border-color: rgba(59, 130, 246, 0.5);
+}
+
+.status-pill--return.status-pill--bordered {
+  border-color: rgba(236, 72, 153, 0.5);
 }
 
 .app-shopcal-layout {
@@ -2024,8 +2032,16 @@ html.js-reveal [data-reveal].is-visible {
   transform: scale(0.95);
 }
 
-.app-cal-day--selected-active {
-  box-shadow: inset 0 0 0 2px #ffffff;
+.app-cal-day--ship.app-cal-day--selected-active {
+  box-shadow: inset 0 0 0 1.5px var(--st-ship-dot);
+}
+
+.app-cal-day--booked.app-cal-day--selected-active {
+  box-shadow: inset 0 0 0 1.5px var(--st-booked-dot);
+}
+
+.app-cal-day--return.app-cal-day--selected-active {
+  box-shadow: inset 0 0 0 1.5px var(--st-return-dot);
 }
 
 @media (prefers-reduced-motion: reduce) {
