@@ -41,7 +41,7 @@ export const th = {
     closing: "CosQueue แทนชีตจัดคิวให้เห็นทุกชุดชัดในหน้าเดียว",
     sheetFileName: "คิวเช่าชุด_ร้าน.xlsx",
     sheetColCostume: "ชุด",
-    sheetColRange: "ช่วงวันที่",
+    sheetColRange: "วันที่ลงคิว",
     sheetColNote: "ปัญหาที่เกิดบ่อย",
     sheetRow1Costume: "ชุดตัวละคร A",
     sheetRow1Range: "17–25",

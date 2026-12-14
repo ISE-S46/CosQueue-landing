@@ -43,7 +43,7 @@ export const en = {
     closing: "CosQueue replaces the sheet so every costume and date stays clear.",
     sheetFileName: "rental_queue.xlsx",
     sheetColCostume: "Costume",
-    sheetColRange: "Dates",
+    sheetColRange: "Booked dates",
     sheetColNote: "What slips",
     sheetRow1Costume: "Character Set A",
     sheetRow1Range: "17–25",
