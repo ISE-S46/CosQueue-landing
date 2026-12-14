@@ -2,7 +2,6 @@
 import { appUrl, facebookUrl, instagramUrl } from "../lib/links";
 import { th } from "../i18n/th";
 import { en } from "../i18n/en";
-import LangSwitch from "./LangSwitch.astro";
 ---
 
 <footer class="site-footer">
@@ -25,7 +24,6 @@ import LangSwitch from "./LangSwitch.astro";
           <span data-lang-view="en">{en.footer.openApp}</span>
         </a>
       </nav>
-      <LangSwitch />
     </div>
     <div class="footer-bottom">
       <span>{th.footer.copyright}</span>

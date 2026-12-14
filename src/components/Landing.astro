@@ -10,10 +10,43 @@ const { t } = Astro.props;
 const dow = t.hero.mockTabCostumes === "ชุด"
   ? ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."]
   : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
+
+const novDays = Array.from({ length: 30 }, (_, i) => i + 1);
+const decOverflow = [1, 2, 3, 4, 5];
+
+function heroDayClass(d: number): string {
+  if (d >= 1 && d <= 4) return "app-cal-day app-cal-day--booked";
+  if (d === 5) return "app-cal-day app-cal-day--return";
+  if (d === 26) return "app-cal-day app-cal-day--ship";
+  if (d === 27 || d === 28) return "app-cal-day app-cal-day--booked";
+  if (d === 29) return "app-cal-day app-cal-day--booked app-cal-day--selected";
+  if (d === 30) return "app-cal-day app-cal-day--return";
+  return "app-cal-day";
+}
+
+function heroDayCount(d: number): string | null {
+  if ((d >= 1 && d <= 5) || d === 27 || d === 28 || d === 29) return "2";
+  if (d === 26 || d === 30) return "1";
+  return null;
+}
+
+function bufferDayClass(d: number): string {
+  if (d === 10) return "app-cal-day app-cal-day--ship";
+  if (d === 11) return "app-cal-day app-cal-day--booked";
+  if (d === 12) return "app-cal-day app-cal-day--return";
+  if (d === 13 || d === 14) return "app-cal-day app-cal-day--buffer";
+  if (d === 15) return "app-cal-day app-cal-day--today";
+  return "app-cal-day";
+}
+
+function publicDayClass(d: number): string {
+  if (d >= 26 && d <= 29) return "app-cal-day app-cal-day--booked";
+  return "app-cal-day";
+}
 ---
 
 <section class="hero">
-  <div class="container hero-stage">
+  <div class="container hero-split">
     <div class="hero-thesis">
       <h1 class="hero-title">
         <span>{t.hero.headlineMain}</span>
@@ -30,35 +63,32 @@ const dow = t.hero.mockTabCostumes === "ชุด"
       </div>
     </div>
 
-    <figure class="app-window hero-calendar-stage" data-shot="hero" role="img" aria-label={t.hero.shotAlt}>
-      <div class="app-topbar" aria-hidden="true">
-        <span class="app-breadcrumb">
-          <span>{t.hero.mockMonthLabel}</span>
-        </span>
-        <div class="app-legend">
-          <span class="status-pill status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
-          <span class="status-pill status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
-          <span class="status-pill status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
+    <figure class="app-window hero-calendar-card" data-shot="hero" role="img" aria-label={t.hero.shotAlt}>
+      <div class="app-body" aria-hidden="true">
+        <div class="app-cal-box">
+          <div class="app-cal-head">
+            <span>&lsaquo;</span>
+            <span>{t.hero.mockMonthLabel}</span>
+            <span>&rsaquo;</span>
+          </div>
+          <div class="app-cal-grid app-cal-grid--full">
+            {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
+            {novDays.map((d) => {
+              const count = heroDayCount(d);
+              return (
+                <span class={heroDayClass(d)}>
+                  {d}
+                  {count && <span class="app-cal-count">{count}</span>}
+                </span>
+              );
+            })}
+            {decOverflow.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+          </div>
         </div>
-      </div>
-
-      <div class="hero-cal-body" aria-hidden="true">
-        <div class="app-cal-grid app-cal-grid--stage">
-          {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-          <span class="app-cal-day app-cal-day--stage">22</span>
-          <span class="app-cal-day app-cal-day--stage">23</span>
-          <span class="app-cal-day app-cal-day--stage">24</span>
-          <span class="app-cal-day app-cal-day--stage">25</span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--ship">26<span class="app-cal-count">1</span></span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--booked">27<span class="app-cal-count">2</span></span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--booked">28<span class="app-cal-count">2</span></span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--booked app-cal-day--selected">29<span class="app-cal-count">2</span></span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--return">30<span class="app-cal-count">1</span></span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">1</span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">2</span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">3</span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">4</span>
-          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">5</span>
+        <div class="app-legend">
+          <span class="status-pill status-pill--chip status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
+          <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+          <span class="status-pill status-pill--chip status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
         </div>
       </div>
     </figure>
@@ -105,7 +135,6 @@ const dow = t.hero.mockTabCostumes === "ชุด"
                 </div>
                 <div class="app-dialog-sub">{t.features.noDouble.mockSubtitle}</div>
               </div>
-              <span class="status-pill status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
             </div>
 
             <div class="app-booking-row">
@@ -144,19 +173,18 @@ const dow = t.hero.mockTabCostumes === "ชุด"
                 </div>
                 <div class="app-dialog-sub">{t.features.tooClose.mockSubtitle}</div>
               </div>
-              <span class="status-pill status-pill--ship"><span class="status-dot"></span>{t.features.tooClose.mockWarnBadge}</span>
             </div>
 
             <div class="app-cal-box">
+              <div class="app-cal-head">
+                <span>&lsaquo;</span>
+                <span>{t.hero.mockMonthLabel}</span>
+                <span>&rsaquo;</span>
+              </div>
               <div class="app-cal-grid">
                 {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-                <span class="app-cal-day">9</span>
-                <span class="app-cal-day app-cal-day--ship">10</span>
-                <span class="app-cal-day app-cal-day--booked">11</span>
-                <span class="app-cal-day app-cal-day--return">12</span>
-                <span class="app-cal-day app-cal-day--buffer">13</span>
-                <span class="app-cal-day app-cal-day--buffer">14</span>
-                <span class="app-cal-day app-cal-day--today">15</span>
+                {novDays.map((d) => <span class={bufferDayClass(d)}>{d}</span>)}
+                {decOverflow.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
               </div>
               <div class="app-legend">
                 <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
@@ -234,20 +262,8 @@ const dow = t.hero.mockTabCostumes === "ชุด"
           </div>
           <div class="app-cal-grid">
             {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-            <span class="app-cal-day">22</span>
-            <span class="app-cal-day">23</span>
-            <span class="app-cal-day">24</span>
-            <span class="app-cal-day">25</span>
-            <span class="app-cal-day app-cal-day--booked">26</span>
-            <span class="app-cal-day app-cal-day--booked">27</span>
-            <span class="app-cal-day app-cal-day--booked">28</span>
-            <span class="app-cal-day app-cal-day--booked">29</span>
-            <span class="app-cal-day">30</span>
-            <span class="app-cal-day app-cal-day--muted">1</span>
-            <span class="app-cal-day app-cal-day--muted">2</span>
-            <span class="app-cal-day app-cal-day--muted">3</span>
-            <span class="app-cal-day app-cal-day--muted">4</span>
-            <span class="app-cal-day app-cal-day--muted">5</span>
+            {novDays.map((d) => <span class={publicDayClass(d)}>{d}</span>)}
+            {decOverflow.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
           </div>
         </div>
 
