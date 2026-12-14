@@ -39,8 +39,8 @@
     const q1Start = new Date(year, month, thu1);
     const q1End = new Date(year, month, thu1 + 8);
 
-    const buf1 = new Date(year, month, thu1 + 9);
-    const buf2 = new Date(year, month, thu1 + 10);
+    const closeStart = new Date(year, month, thu1 + 9);
+    const closeEnd = new Date(year, month, thu1 + 16);
 
     const thu2 = thu1 + 14;
     const q2Start = new Date(year, month, thu2);
@@ -62,8 +62,8 @@
     const dayMs = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
     const q1S = dayMs(q1Start);
     const q1E = dayMs(q1End);
-    const b1Ms = dayMs(buf1);
-    const b2Ms = dayMs(buf2);
+    const closeS = dayMs(closeStart);
+    const closeE = dayMs(closeEnd);
     const q2S = dayMs(q2Start);
     const q2E = dayMs(q2End);
 
@@ -99,12 +99,12 @@
           : `Overlaps existing queue (${span}). Booking rejected.`;
     });
 
-    document.querySelectorAll("[data-dyn-buffer-warn]").forEach((el) => {
-      const l = el.dataset.dynBufferWarn;
-      el.textContent =
-        l === "th"
-          ? `คิวเดิมรับชุดคืนวันที่ ${q1End.getDate()} · พักซัก ${buf1.getDate()}–${buf2.getDate()} · คิวใหม่เริ่ม ${buf1.getDate()}`
-          : `Returns ${q1End.getDate()} ${monthShort(l, q1End)} · 2-day buffer (${buf1.getDate()}–${buf2.getDate()}) · New booking starts ${buf1.getDate()} ${monthShort(l, buf1)}`;
+    document.querySelectorAll("[data-dyn-close-ship]").forEach((el) => {
+      el.textContent = fmtDate(el.dataset.dynCloseShip, closeStart);
+    });
+
+    document.querySelectorAll("[data-dyn-close-return]").forEach((el) => {
+      el.textContent = fmtDate(el.dataset.dynCloseReturn, closeEnd);
     });
 
     document.querySelectorAll("[data-dyn-selected-date]").forEach((el) => {
@@ -137,12 +137,10 @@
         }
         return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
       }
-      if (kind === "buffer") {
-        if (t === q1S) return "app-cal-day app-cal-day--ship";
-        if (t > q1S && t < q1E) return "app-cal-day app-cal-day--booked";
-        if (t === q1E) return "app-cal-day app-cal-day--return";
-        if (t === b1Ms) return "app-cal-day app-cal-day--conflict";
-        if (t === b2Ms) return "app-cal-day app-cal-day--buffer";
+      if (kind === "close") {
+        if (t === closeS) return "app-cal-day app-cal-day--ship";
+        if (t > closeS && t < closeE) return "app-cal-day app-cal-day--booked";
+        if (t === closeE) return "app-cal-day app-cal-day--return";
         return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
       }
       return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";

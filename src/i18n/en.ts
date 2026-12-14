@@ -69,10 +69,14 @@ export const en = {
     tooClose: {
       title: "Too-close bookings are flagged before you confirm",
       body: "Set cleaning buffer days per costume. When a new booking lands inside the cleaning window after a return day, CosQueue flags it before you confirm the customer.",
-      shotAlt: "Preview of the CosQueue costume queue calendar highlighting shipping day, booked days, return day, and cleaning-buffer warning",
-      mockSubtitle: "2-day cleaning buffer after return",
-      mockWarnBadge: "Inside cleaning buffer",
-      mockWarnDetail: "Returns 11 Dec · 2-day buffer (12–13) · New booking starts 12 Dec",
+      shotAlt: "Preview of the CosQueue confirmation modal warning that the selected booking falls within the cleaning and shipping buffer period",
+      mockDialogSubtitle: "Character Set B - pick the shipment and return dates.",
+      mockCloseShip: "12 Dec 2026",
+      mockCloseReturn: "19 Dec 2026",
+      mockWarnTitle: "Selected date is close to another booking",
+      mockWarnBody: "The queue slot falls within the buffer period set aside for cleaning and shipping. Do you wish to proceed?",
+      mockCancel: "Cancel",
+      mockConfirm: "Confirm",
     },
     shipReturn: {
       title: "Shipping and return days visible at a glance",

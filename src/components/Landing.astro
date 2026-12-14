@@ -39,12 +39,10 @@ function shopCalCount(d: number): string | null {
   return null;
 }
 
-function bufferDayClass(d: number): string {
-  if (d === 3) return "app-cal-day app-cal-day--ship";
-  if (d >= 4 && d <= 10) return "app-cal-day app-cal-day--booked";
-  if (d === 11) return "app-cal-day app-cal-day--return";
-  if (d === 12) return "app-cal-day app-cal-day--conflict";
-  if (d === 13) return "app-cal-day app-cal-day--buffer";
+function closePreviewDayClass(d: number): string {
+  if (d === 12) return "app-cal-day app-cal-day--ship";
+  if (d >= 13 && d <= 18) return "app-cal-day app-cal-day--booked";
+  if (d === 19) return "app-cal-day app-cal-day--return";
   return "app-cal-day";
 }
 
@@ -211,38 +209,71 @@ function publicDayClass(d: number): string {
           <p>{t.features.tooClose.body}</p>
         </div>
         <figure class="app-window app-window--on-light" data-shot="too-close" role="img" aria-label={t.features.tooClose.shotAlt}>
-          <div class="app-body" aria-hidden="true">
-            <div class="app-dialog-header">
-              <div>
-                <div class="app-dialog-title">
-                  <span>{t.hero.mockCard2Name}</span>
-                  <span class="app-tag">XS</span>
+          <div class="app-modal-stage" aria-hidden="true">
+            <div class="app-body app-modal-backdrop-ui">
+              <div class="app-dialog-header">
+                <div>
+                  <div class="app-dialog-title">
+                    <span>{t.features.noDouble.mockDialogTitle}</span>
+                  </div>
+                  <div class="app-dialog-sub">{t.features.tooClose.mockDialogSubtitle}</div>
                 </div>
-                <div class="app-dialog-sub">{t.features.tooClose.mockSubtitle}</div>
+                <span class="app-dialog-close" aria-hidden="true">&times;</span>
+              </div>
+
+              <div class="app-form-pair">
+                <div class="app-field">
+                  <span class="app-field-label app-field-label--strong">{t.features.noDouble.mockFormShip}</span>
+                  <span class="app-field-input">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span data-dyn-close-ship={langCode}>{t.features.tooClose.mockCloseShip}</span>
+                  </span>
+                </div>
+                <div class="app-field">
+                  <span class="app-field-label app-field-label--strong">{t.features.noDouble.mockFormReturn}</span>
+                  <span class="app-field-input">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                      <rect x="3" y="4" width="18" height="18" rx="2" />
+                      <path d="M16 2v4M8 2v4M3 10h18" />
+                    </svg>
+                    <span data-dyn-close-return={langCode}>{t.features.tooClose.mockCloseReturn}</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="app-cal-box">
+                <div class="app-cal-head">
+                  <span>&lsaquo;</span>
+                  <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
+                  <span>&rsaquo;</span>
+                </div>
+                <div class="app-cal-grid" data-dyn-cal="close" data-cal-lang={langCode}>
+                  {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
+                  {fallbackLead.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+                  {fallbackDays.map((d) => <span class={closePreviewDayClass(d)}>{d}</span>)}
+                  {fallbackTrail.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+                </div>
               </div>
             </div>
 
-            <div class="app-cal-box">
-              <div class="app-cal-head">
-                <span>&lsaquo;</span>
-                <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
-                <span>&rsaquo;</span>
+            <div class="app-modal-scrim">
+              <div class="app-confirm-dialog">
+                <div class="app-confirm-title">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="12" cy="12" r="10" />
+                    <path d="M12 8v4M12 16h.01" />
+                  </svg>
+                  <span>{t.features.tooClose.mockWarnTitle}</span>
+                </div>
+                <p class="app-confirm-body">{t.features.tooClose.mockWarnBody}</p>
+                <div class="app-confirm-actions">
+                  <span class="app-confirm-btn app-confirm-btn--cancel">{t.features.tooClose.mockCancel}</span>
+                  <span class="app-confirm-btn app-confirm-btn--confirm">{t.features.tooClose.mockConfirm}</span>
+                </div>
               </div>
-              <div class="app-cal-grid" data-dyn-cal="buffer" data-cal-lang={langCode}>
-                {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-                {fallbackLead.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
-                {fallbackDays.map((d) => <span class={bufferDayClass(d)}>{d}</span>)}
-                {fallbackTrail.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
-              </div>
-              <div class="app-legend">
-                <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
-                <span class="status-pill status-pill--chip status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
-                <span class="status-pill status-pill--chip status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
-              </div>
-            </div>
-
-            <div class="app-alert-warn">
-              <span data-dyn-buffer-warn={langCode}>{t.features.tooClose.mockWarnDetail}</span>
             </div>
           </div>
         </figure>

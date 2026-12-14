@@ -823,18 +823,6 @@ p {
   color: var(--st-return-fg);
 }
 
-.app-cal-day--buffer {
-  background: rgba(245, 158, 11, 0.12);
-  border: 1px dashed rgba(245, 158, 11, 0.7);
-  color: var(--st-ship-fg);
-}
-
-.app-cal-day--conflict {
-  background: var(--st-danger-bg);
-  border: 1.5px dashed var(--st-danger-border);
-  color: var(--st-danger-fg);
-}
-
 .app-cal-hint {
   text-align: center;
   font-size: 0.74rem;
@@ -931,19 +919,90 @@ p {
   font-size: 0.8rem;
 }
 
-.app-alert-warn {
+.app-modal-stage {
+  position: relative;
+  overflow: hidden;
+}
+
+.app-modal-backdrop-ui {
+  opacity: 0.32;
+  filter: blur(0.4px);
+  pointer-events: none;
+  user-select: none;
+}
+
+.app-modal-scrim {
+  position: absolute;
+  inset: 0;
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  padding: 1.25rem;
+  background: rgba(11, 11, 15, 0.56);
+}
+
+.app-confirm-dialog {
+  width: 100%;
+  max-width: 24rem;
+  padding: 1.25rem 1.3rem 1.15rem;
+  border-radius: 0.85rem;
+  background: #23242b;
+  border: 1px solid #353742;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.app-confirm-title {
+  display: flex;
+  align-items: center;
   gap: 0.5rem;
-  padding: 0.7rem 0.85rem;
-  border-radius: 0.55rem;
-  background: var(--st-ship-bg);
-  border: 1px solid rgba(245, 158, 11, 0.5);
-  color: var(--st-ship-fg);
-  font-size: 0.78rem;
+  color: #eab308;
+  font-size: 0.94rem;
+  font-weight: 700;
+  line-height: 1.35;
+}
+
+.app-confirm-title svg {
+  flex-shrink: 0;
+}
+
+.app-confirm-body {
+  margin: 0;
+  color: #eab308;
+  font-size: 0.84rem;
+  line-height: 1.58;
+}
+
+.app-confirm-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.55rem;
+  margin-top: 0.35rem;
+}
+
+.app-confirm-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.48rem 0.95rem;
+  border-radius: 0.5rem;
+  font-size: 0.82rem;
   font-weight: 600;
+  line-height: 1.2;
+}
+
+.app-confirm-btn--cancel {
+  background: #2d2e37;
+  border: 1px solid #3d3f4c;
+  color: #ffffff;
+}
+
+.app-confirm-btn--confirm {
+  background: #6346e8;
+  border: 1px solid #6346e8;
+  color: #ffffff;
 }
 
 .app-form-pair {
