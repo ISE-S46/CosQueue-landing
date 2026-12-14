@@ -1,12 +1,15 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../layouts/Base.astro";
 import Landing from "../components/Landing.astro";
 import { th } from "../i18n/th";
-
-const twinPath = getRelativeLocaleUrl("en");
+import { en } from "../i18n/en";
 ---
 
-<Base lang="th" title={th.siteTitle} twinPath={twinPath}>
-  <Landing t={th} />
+<Base titleTh={th.siteTitle} titleEn={en.siteTitle}>
+  <div data-lang-view="th">
+    <Landing t={th} />
+  </div>
+  <div data-lang-view="en">
+    <Landing t={en} />
+  </div>
 </Base>

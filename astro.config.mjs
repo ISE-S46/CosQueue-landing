@@ -6,13 +6,6 @@ export default defineConfig({
     format: "file",
   },
   trailingSlash: "never",
-  i18n: {
-    locales: ["th", "en"],
-    defaultLocale: "th",
-    routing: {
-      prefixDefaultLocale: false,
-    },
-  },
   env: {
     schema: {
       PUBLIC_APP_URL: envField.string({

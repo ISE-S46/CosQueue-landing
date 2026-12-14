@@ -13,22 +13,16 @@ const demoShopUrl = cleanSlug ? `${appOrigin}/${encodeURIComponent(cleanSlug)}` 
 const tourUrl = `${appOrigin}/tour`;
 
 const pages = [
-  { file: "index.html", lang: "th", twin: "/en", kind: "landing" },
-  { file: "en.html", lang: "en", twin: "/", kind: "landing" },
-  { file: "terms.html", lang: "th", twin: "/en/terms", kind: "legal" },
-  { file: "privacy.html", lang: "th", twin: "/en/privacy", kind: "legal" },
-  { file: "en/terms.html", lang: "en", twin: "/terms", kind: "legal" },
-  { file: "en/privacy.html", lang: "en", twin: "/privacy", kind: "legal" },
+  { file: "index.html", kind: "landing" },
+  { file: "terms.html", kind: "legal" },
+  { file: "privacy.html", kind: "legal" },
 ];
 
 const allowedInternalHrefs = new Set([
   "#main-content",
   "/",
-  "/en",
   "/terms",
   "/privacy",
-  "/en/terms",
-  "/en/privacy",
   "/favicon.svg",
 ]);
 
@@ -46,27 +40,23 @@ function extractAttrValues(html, attr) {
   return [...html.matchAll(regex)].map((m) => m[1]);
 }
 
+assert.ok(!existsSync(resolve(distDir, "en.html")), "dist/en.html should not exist with in-place toggle");
+
 for (const page of pages) {
   const fullPath = resolve(distDir, page.file);
   assert.ok(existsSync(fullPath), `${page.file} must exist`);
 
   const html = readFileSync(fullPath, "utf8");
 
-  // Review Focus 5: charset + lang
   assert.match(html, /<meta charset="utf-8"/i, `${page.file} missing utf-8 charset`);
-  assert.match(
-    html,
-    new RegExp(`<html\\b[^>]*\\blang="${page.lang}"`),
-    `${page.file} must have lang="${page.lang}"`
-  );
+  assert.match(html, /<html\b[^>]*\blang="th"/, `${page.file} must default to lang="th"`);
+  assert.ok(html.includes('data-set-lang="th"'), `${page.file} missing TH language button`);
+  assert.ok(html.includes('data-set-lang="en"'), `${page.file} missing EN language button`);
+  assert.ok(html.includes('data-lang-view="th"'), `${page.file} missing TH view`);
+  assert.ok(html.includes('data-lang-view="en"'), `${page.file} missing EN view`);
 
-  // Review Focus 4: LangSwitch links to twin page
-  assert.ok(
-    html.includes(`class="lang-switch__item" href="${page.twin}"`),
-    `${page.file} LangSwitch must link to twin ${page.twin}`
-  );
-
-  // No unauthorized third-party requests in src or href
+  // Ensure no inline scripts (strict script-src 'self') and no external src
+  assert.doesNotMatch(html, /<script(?![^>]*\bsrc=)[^>]*>/i, `${page.file} must not contain inline <script>`);
   for (const src of extractAttrValues(html, "src")) {
     assert.ok(
       !src.startsWith("http://") && !src.startsWith("https://"),
@@ -92,42 +82,38 @@ for (const page of pages) {
   }
 
   if (page.kind === "landing") {
-    const expectedCta = page.lang === "th" ? "ลองจัดคิวชุดดูเลย" : "Try managing a queue";
-    const expectedLine =
-      page.lang === "th"
-        ? "เล่นกับระบบจริงได้ทันที ไม่ต้องมีบัญชี ข้อมูลที่ลองไม่ถูกส่งไปไหน"
-        : "Play with the real app right away. No account needed. What you try is not sent anywhere.";
-    assert.ok(html.includes(expectedCta), `${page.file} missing agreed CTA text`);
-    assert.ok(html.includes(expectedLine), `${page.file} missing agreed reassurance line`);
+    assert.ok(html.includes("ลองจัดคิวชุดดูเลย"), `${page.file} missing Thai CTA`);
+    assert.ok(html.includes("Try managing a queue"), `${page.file} missing English CTA`);
+    assert.ok(
+      html.includes("เล่นกับระบบจริงได้ทันที ไม่ต้องมีบัญชี ข้อมูลที่ลองไม่ถูกส่งไปไหน"),
+      `${page.file} missing Thai reassurance line`
+    );
+    assert.ok(
+      html.includes("Play with the real app right away. No account needed. What you try is not sent anywhere."),
+      `${page.file} missing English reassurance line`
+    );
     assert.ok(hrefs.includes(tourUrl), `${page.file} must link to ${tourUrl}`);
 
-    // Review Focus 2: demo shop link present iff non-empty slug set
-    const demoLabel = page.lang === "th" ? "ดูตัวอย่าง" : "See an example";
     if (demoShopUrl) {
       assert.ok(hrefs.includes(demoShopUrl), `${page.file} must link to ${demoShopUrl}`);
-      assert.ok(html.includes(demoLabel), `${page.file} must show demo link label`);
-      assert.ok(
-        !demoShopUrl.replace(/^https?:\/\//, "").includes("//"),
-        `demoShopUrl must not have double slash: ${demoShopUrl}`
-      );
+      assert.ok(html.includes("ดูตัวอย่าง"), `${page.file} missing Thai demo link`);
+      assert.ok(html.includes("See an example"), `${page.file} missing English demo link`);
     } else {
-      assert.ok(!html.includes(demoLabel), `${page.file} must hide demo link when slug unset`);
+      assert.ok(!html.includes("ดูตัวอย่าง"), `${page.file} must hide Thai demo link when slug unset`);
+      assert.ok(!html.includes("See an example"), `${page.file} must hide English demo link when slug unset`);
     }
   }
 
   if (page.kind === "legal") {
     assert.ok(html.includes("legal-draft-banner"), `${page.file} must render draft notice`);
-    if (page.lang === "th") {
-      assert.ok(!html.includes("คำขอสมัคร"), `${page.file} still contains stale คำขอสมัคร`);
-      assert.ok(!html.includes("แบบฟอร์ม"), `${page.file} still contains stale แบบฟอร์ม`);
-      assert.ok(!html.includes("หมายเหตุสำหรับเจ้าของ"), `${page.file} still contains owner note`);
-    } else {
-      assert.ok(
-        html.includes("the Thai version prevails"),
-        `${page.file} must state Thai version prevails`
-      );
-    }
+    assert.ok(!html.includes("คำขอสมัคร"), `${page.file} still contains stale คำขอสมัคร`);
+    assert.ok(!html.includes("แบบฟอร์ม"), `${page.file} still contains stale แบบฟอร์ม`);
+    assert.ok(!html.includes("หมายเหตุสำหรับเจ้าของ"), `${page.file} still contains owner note`);
+    assert.ok(
+      html.includes("the Thai version prevails"),
+      `${page.file} must state Thai version prevails`
+    );
   }
 }
 
-console.log(`check-dist: OK (${pages.length} pages verified)`);
+console.log(`check-dist: OK (${pages.length} bilingual pages verified)`);

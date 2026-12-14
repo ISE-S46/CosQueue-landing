@@ -13,10 +13,12 @@ const dow = t.hero.mockTabCostumes === "ชุด"
 ---
 
 <section class="hero">
-  <div class="container hero-grid">
-    <div class="hero-copy">
-      <h1 class="hero-title">{t.hero.headline}</h1>
-      <p class="hero-lead">{t.hero.lead}</p>
+  <div class="container hero-stage">
+    <div class="hero-thesis">
+      <h1 class="hero-title">
+        <span>{t.hero.headlineMain}</span>
+        <span class="hero-title-accent">{t.hero.headlineAccent}</span>
+      </h1>
       <div class="hero-cta-group">
         <a class="btn-primary" href={tourUrl}>
           {t.hero.cta}
@@ -26,93 +28,37 @@ const dow = t.hero.mockTabCostumes === "ชุด"
         </a>
         <p class="hero-reassurance">{t.hero.reassurance}</p>
       </div>
-      <div class="hero-status-strip" aria-hidden="true">
-        <span class="status-pill status-pill--free"><span class="status-dot"></span>{t.hero.statusLegend.available}</span>
-        <span class="status-pill status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
-        <span class="status-pill status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
-        <span class="status-pill status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
-      </div>
     </div>
 
-    <figure class="app-window" data-shot="hero" role="img" aria-label={t.hero.shotAlt}>
+    <figure class="app-window hero-calendar-stage" data-shot="hero" role="img" aria-label={t.hero.shotAlt}>
       <div class="app-topbar" aria-hidden="true">
         <span class="app-breadcrumb">
-          <span>Cos<span class="brand-queue">Queue</span><span class="brand-dot">.</span></span>
-          <span class="app-breadcrumb-sep">/</span>
-          <span>{t.hero.mockShopName}</span>
+          <span>{t.hero.mockMonthLabel}</span>
         </span>
-        <span class="app-pill-btn">{t.hero.mockAddCostume}</span>
+        <div class="app-legend">
+          <span class="status-pill status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+          <span class="status-pill status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
+          <span class="status-pill status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
+        </div>
       </div>
-      <div class="app-subbar" aria-hidden="true">
-        <div class="app-tabs">
-          <span class="app-tab app-tab--active">{t.hero.mockTabCostumes}</span>
-          <span class="app-tab">{t.hero.mockTabCalendar}</span>
-        </div>
-        <span class="app-range">{t.hero.mockMonthLabel}</span>
-      </div>
-      <div class="app-body" aria-hidden="true">
-        <div class="app-filter-row">
-          <span class="status-pill status-pill--chip status-pill--free"><span class="status-dot"></span>{t.hero.statusLegend.available}</span>
-          <span class="status-pill status-pill--chip status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
-          <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
-          <span class="status-pill status-pill--chip status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
-        </div>
 
-        <div class="app-card-grid">
-          <div class="app-costume-card app-costume-card--return">
-            <div class="app-card-head">
-              <span>{t.hero.mockCard1Name}</span>
-              <span>&rsaquo;</span>
-            </div>
-            <div>
-              <span class="status-pill status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
-            </div>
-            <div class="app-tags">
-              <span class="app-tag">S</span>
-              <span class="app-tag">Cosplay</span>
-            </div>
-            <span class="app-range">{t.hero.mockCard1Range}</span>
-          </div>
-
-          <div class="app-costume-card app-costume-card--booked">
-            <div class="app-card-head">
-              <span>{t.hero.mockCard2Name}</span>
-              <span>&rsaquo;</span>
-            </div>
-            <div>
-              <span class="status-pill status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
-            </div>
-            <div class="app-tags">
-              <span class="app-tag">XS</span>
-              <span class="app-tag">Cosplay</span>
-            </div>
-            <span class="app-range">{t.hero.mockCard2Range}</span>
-          </div>
-        </div>
-
-        <div class="app-cal-box">
-          <div class="app-cal-head">
-            <span>&lsaquo;</span>
-            <span>{t.hero.mockMonthLabel}</span>
-            <span>&rsaquo;</span>
-          </div>
-          <div class="app-cal-grid">
-            {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-            <span class="app-cal-day">22</span>
-            <span class="app-cal-day">23</span>
-            <span class="app-cal-day">24</span>
-            <span class="app-cal-day">25</span>
-            <span class="app-cal-day app-cal-day--ship">26</span>
-            <span class="app-cal-day app-cal-day--booked">27</span>
-            <span class="app-cal-day app-cal-day--booked">28</span>
-            <span class="app-cal-day app-cal-day--return">29</span>
-            <span class="app-cal-day">30</span>
-            <span class="app-cal-day app-cal-day--muted">1</span>
-            <span class="app-cal-day app-cal-day--muted">2</span>
-            <span class="app-cal-day app-cal-day--muted">3</span>
-            <span class="app-cal-day app-cal-day--muted">4</span>
-            <span class="app-cal-day app-cal-day--muted">5</span>
-          </div>
+      <div class="hero-cal-body" aria-hidden="true">
+        <div class="app-cal-grid app-cal-grid--stage">
+          {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
+          <span class="app-cal-day app-cal-day--stage">22</span>
+          <span class="app-cal-day app-cal-day--stage">23</span>
+          <span class="app-cal-day app-cal-day--stage">24</span>
+          <span class="app-cal-day app-cal-day--stage">25</span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--ship">26<span class="app-cal-count">1</span></span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--booked">27<span class="app-cal-count">2</span></span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--booked">28<span class="app-cal-count">2</span></span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--booked app-cal-day--selected">29<span class="app-cal-count">2</span></span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--return">30<span class="app-cal-count">1</span></span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">1</span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">2</span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">3</span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">4</span>
+          <span class="app-cal-day app-cal-day--stage app-cal-day--muted">5</span>
         </div>
       </div>
     </figure>
@@ -233,36 +179,6 @@ const dow = t.hero.mockTabCostumes === "ชุด"
         </div>
         <figure class="app-window app-window--on-light" data-shot="ship-return" role="img" aria-label={t.features.shipReturn.shotAlt}>
           <div class="app-body" aria-hidden="true">
-            <div class="app-search-bar">
-              <span class="app-search-input">{t.features.shipReturn.mockSearchPlaceholder}</span>
-              <span class="app-today-btn">{t.features.shipReturn.mockTodayBtn}</span>
-            </div>
-
-            <div class="app-cal-box">
-              <div class="app-cal-head">
-                <span>&lsaquo;</span>
-                <span>{t.hero.mockMonthLabel}</span>
-                <span>&rsaquo;</span>
-              </div>
-              <div class="app-cal-grid">
-                {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-                <span class="app-cal-day">22</span>
-                <span class="app-cal-day">23</span>
-                <span class="app-cal-day">24</span>
-                <span class="app-cal-day">25</span>
-                <span class="app-cal-day app-cal-day--ship">26<span class="app-cal-count">1</span></span>
-                <span class="app-cal-day app-cal-day--booked">27<span class="app-cal-count">2</span></span>
-                <span class="app-cal-day app-cal-day--booked">28<span class="app-cal-count">2</span></span>
-                <span class="app-cal-day app-cal-day--booked app-cal-day--selected">29<span class="app-cal-count">2</span></span>
-                <span class="app-cal-day app-cal-day--return">30<span class="app-cal-count">1</span></span>
-                <span class="app-cal-day app-cal-day--muted">1</span>
-                <span class="app-cal-day app-cal-day--muted">2</span>
-                <span class="app-cal-day app-cal-day--muted">3</span>
-                <span class="app-cal-day app-cal-day--muted">4</span>
-                <span class="app-cal-day app-cal-day--muted">5</span>
-              </div>
-            </div>
-
             <div class="app-day-panel">
               <div class="app-day-head">
                 <span>{t.features.shipReturn.mockSelectedDate}</span>

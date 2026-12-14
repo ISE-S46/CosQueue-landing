@@ -1,29 +1,21 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import { appUrl } from "../lib/links";
-import type { Copy } from "../i18n/th";
+import { th } from "../i18n/th";
+import { en } from "../i18n/en";
 import Logo from "./Logo.astro";
 import LangSwitch from "./LangSwitch.astro";
-
-interface Props {
-  lang: "th" | "en";
-  twinPath: string;
-  t: Copy;
-}
-
-const { lang, twinPath, t } = Astro.props;
-const homeHref = getRelativeLocaleUrl(lang);
 ---
 
 <header class="site-header">
   <div class="container header-inner">
-    <a class="brand-link" href={homeHref}>
+    <a class="brand-link" href="/">
       <Logo />
     </a>
     <div class="header-actions">
-      <LangSwitch lang={lang} twinPath={twinPath} label={t.nav.langLabel} />
+      <LangSwitch />
       <a class="app-link" href={appUrl()}>
-        {t.nav.openApp}
+        <span data-lang-view="th">{th.nav.openApp}</span>
+        <span data-lang-view="en">{en.nav.openApp}</span>
         <svg width="15" height="15" viewBox="0 0 16 16" fill="none" aria-hidden="true">
           <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
         </svg>

@@ -6,29 +6,31 @@ import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 
 interface Props {
-  lang: "th" | "en";
-  title: string;
-  twinPath: string;
+  titleTh: string;
+  titleEn: string;
 }
 
-const { lang, title, twinPath } = Astro.props;
-const t = lang === "th" ? th : en;
+const { titleTh, titleEn } = Astro.props;
 ---
 
 <!doctype html>
-<html lang={lang}>
+<html lang="th" data-lang="th" data-title-th={titleTh} data-title-en={titleEn}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <title>{title}</title>
+    <title>{titleTh}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main-content">{t.skipToContent}</a>
-    <Header lang={lang} twinPath={twinPath} t={t} />
+    <a class="skip-link" href="#main-content">
+      <span data-lang-view="th">{th.skipToContent}</span>
+      <span data-lang-view="en">{en.skipToContent}</span>
+    </a>
+    <Header />
     <main id="main-content">
       <slot />
     </main>
-    <Footer lang={lang} twinPath={twinPath} t={t} />
+    <Footer />
+    <script is:inline src="/lang.js" defer></script>
   </body>
 </html>

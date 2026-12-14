@@ -10,8 +10,8 @@ export const en = {
     langLabel: "Switch language",
   },
   hero: {
-    headline: "Your shop's own booking system. No commission, no middleman.",
-    lead: "Built for small costume rental shops that want tighter control over queues, shipping days, return days, and cleaning buffers—while customers keep chatting and paying on your own page.",
+    headlineMain: "Your shop's own booking queue.",
+    headlineAccent: "No commission, no middleman.",
     cta: "Try managing a queue",
     reassurance: "Play with the real app right away. No account needed. What you try is not sent anywhere.",
     statusLegend: {

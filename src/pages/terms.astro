@@ -1,15 +1,15 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import Base from "../layouts/Base.astro";
 import LegalPage from "../components/LegalPage.astro";
 import { th } from "../i18n/th";
-import { Content } from "../content/legal/th/terms.md";
-
-const twinPath = getRelativeLocaleUrl("en", "terms");
+import { en } from "../i18n/en";
+import { Content as TermsTh } from "../content/legal/th/terms.md";
+import { Content as TermsEn } from "../content/legal/en/terms.md";
 ---
 
-<Base lang="th" title={`${th.legal.termsTitle} — CosQueue`} twinPath={twinPath}>
-  <LegalPage title={th.legal.termsTitle} t={th}>
-    <Content />
+<Base titleTh={`${th.legal.termsTitle} — CosQueue`} titleEn={`${en.legal.termsTitle} — CosQueue`}>
+  <LegalPage titleTh={th.legal.termsTitle} titleEn={en.legal.termsTitle}>
+    <TermsTh slot="th" />
+    <TermsEn slot="en" />
   </LegalPage>
 </Base>

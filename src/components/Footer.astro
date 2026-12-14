@@ -1,35 +1,34 @@
 ---
-import { getRelativeLocaleUrl } from "astro:i18n";
 import { appUrl, facebookUrl, instagramUrl } from "../lib/links";
-import type { Copy } from "../i18n/th";
+import { th } from "../i18n/th";
+import { en } from "../i18n/en";
 import LangSwitch from "./LangSwitch.astro";
-
-interface Props {
-  lang: "th" | "en";
-  twinPath: string;
-  t: Copy;
-}
-
-const { lang, twinPath, t } = Astro.props;
-const termsHref = getRelativeLocaleUrl(lang, "terms");
-const privacyHref = getRelativeLocaleUrl(lang, "privacy");
 ---
 
 <footer class="site-footer">
   <div class="container footer-grid">
     <div class="footer-top">
-      <nav class="footer-nav" aria-label={lang === "th" ? "ลิงก์ส่วนท้าย" : "Footer links"}>
-        <a href="mailto:contact@mail.cosqueue.com">{t.footer.contact}</a>
-        <a href={facebookUrl} target="_blank" rel="noopener noreferrer">{t.footer.facebook}</a>
-        <a href={instagramUrl} target="_blank" rel="noopener noreferrer">{t.footer.instagram}</a>
-        <a href={termsHref}>{t.footer.terms}</a>
-        <a href={privacyHref}>{t.footer.privacy}</a>
-        <a href={appUrl()}>{t.footer.openApp}</a>
+      <nav class="footer-nav" aria-label="Footer links">
+        <a href="mailto:contact@mail.cosqueue.com">{th.footer.contact}</a>
+        <a href={facebookUrl} target="_blank" rel="noopener noreferrer">{th.footer.facebook}</a>
+        <a href={instagramUrl} target="_blank" rel="noopener noreferrer">{th.footer.instagram}</a>
+        <a href="/terms">
+          <span data-lang-view="th">{th.footer.terms}</span>
+          <span data-lang-view="en">{en.footer.terms}</span>
+        </a>
+        <a href="/privacy">
+          <span data-lang-view="th">{th.footer.privacy}</span>
+          <span data-lang-view="en">{en.footer.privacy}</span>
+        </a>
+        <a href={appUrl()}>
+          <span data-lang-view="th">{th.footer.openApp}</span>
+          <span data-lang-view="en">{en.footer.openApp}</span>
+        </a>
       </nav>
-      <LangSwitch lang={lang} twinPath={twinPath} label={t.nav.langLabel} />
+      <LangSwitch />
     </div>
     <div class="footer-bottom">
-      <span>{t.footer.copyright}</span>
+      <span>{th.footer.copyright}</span>
     </div>
   </div>
 </footer>
