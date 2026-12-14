@@ -185,16 +185,28 @@
           dayNum < 1 ? prevMonthDays + dayNum : dayNum > daysInMonth ? dayNum - daysInMonth : dayNum
         );
         if (kind === "shop" && (cls.includes("--ship") || cls.includes("--booked") || cls.includes("--return"))) {
-          s.append(document.createTextNode(labelText));
+          const btn = document.createElement("button");
+          btn.type = "button";
+          btn.className = `${cls} app-cal-day--clickable`;
+          const t = dayMs(cellDate);
+          const isQ2 = t >= q2S && t <= q2E;
+          const status = t === q1S || t === q2S ? "ship" : t === q1E || t === q2E ? "return" : "booked";
+          btn.dataset.shopDay = String(t);
+          btn.dataset.shopGroup = isQ2 ? "2" : "1";
+          btn.dataset.shopStatus = status;
+          btn.dataset.shopDateLabel = `${cellDate.getDate()} ${monthLong(lang, cellDate)} ${cellDate.getFullYear()}`;
+          btn.dataset.shopRange = isQ2 ? fmtRange(lang, q2Start, q2End) : fmtRange(lang, q1Start, q1End);
+          btn.setAttribute("aria-pressed", String(t === q2S));
+          btn.append(document.createTextNode(labelText));
           const c = document.createElement("span");
           c.className = "app-cal-count";
-          const t = dayMs(cellDate);
-          c.textContent = t >= q2S && t <= q2E ? "2" : "1";
-          s.appendChild(c);
+          c.textContent = isQ2 ? "2" : "1";
+          btn.appendChild(c);
+          frag.appendChild(btn);
         } else {
           s.textContent = labelText;
+          frag.appendChild(s);
         }
-        frag.appendChild(s);
       }
 
       grid.replaceChildren(frag);
@@ -208,8 +220,71 @@
     // Default to Thai when storage is unavailable.
   }
 
+  function initScrollReveals() {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const targets = document.querySelectorAll("[data-reveal]");
+    if (reduced || !("IntersectionObserver" in window) || targets.length === 0) return;
+
+    document.documentElement.classList.add("js-reveal");
+
+    const io = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (!entry.isIntersecting) continue;
+          const el = entry.target;
+          el.classList.add("is-visible");
+          if (el.getAttribute("data-shot") === "no-double") {
+            const alert = el.querySelector(".app-alert-danger--real");
+            if (alert) {
+              alert.classList.remove("is-shaking");
+              void alert.offsetWidth;
+              alert.classList.add("is-shaking");
+            }
+          }
+          io.unobserve(el);
+        }
+      },
+      { threshold: 0.14, rootMargin: "0px 0px -32px 0px" }
+    );
+
+    targets.forEach((el) => io.observe(el));
+  }
+
+  function buildShopQueueItem(name, size, statusKey, statusLabel, rangeText) {
+    const item = document.createElement("div");
+    item.className = "app-day-item";
+
+    const top = document.createElement("div");
+    top.className = "app-day-item-top";
+
+    const nameWrap = document.createElement("span");
+    nameWrap.className = "app-day-item-name";
+    const strong = document.createElement("strong");
+    strong.textContent = name;
+    const tag = document.createElement("span");
+    tag.className = "app-tag";
+    tag.textContent = size;
+    nameWrap.append(strong, document.createTextNode(" "), tag);
+
+    const pill = document.createElement("span");
+    pill.className = `status-pill status-pill--${statusKey} status-pill--bordered`;
+    const dot = document.createElement("span");
+    dot.className = "status-dot";
+    pill.append(dot, document.createTextNode(statusLabel));
+
+    top.append(nameWrap, pill);
+
+    const range = document.createElement("div");
+    range.className = "app-day-range-box";
+    range.textContent = rangeText;
+
+    item.append(top, range);
+    return item;
+  }
+
   applyLang(initial, false);
   hydrateDynamicCalendars();
+  initScrollReveals();
 
   document.addEventListener("click", (event) => {
     const langBtn = event.target instanceof Element ? event.target.closest("[data-set-lang]") : null;
@@ -237,6 +312,86 @@
       card.querySelectorAll("[data-cal-filter]").forEach((btn) => {
         btn.setAttribute("aria-pressed", String(!isAlreadyActive && btn.dataset.calFilter === value));
       });
+      return;
+    }
+
+    const shopDayBtn = event.target instanceof Element ? event.target.closest("[data-shop-day]") : null;
+    if (shopDayBtn) {
+      const widget = shopDayBtn.closest("[data-shopcal-widget]");
+      if (!widget) return;
+
+      widget.querySelectorAll("[data-shop-day]").forEach((btn) => {
+        btn.classList.remove("app-cal-day--selected-ship", "app-cal-day--selected-active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+      shopDayBtn.classList.add("app-cal-day--selected-active");
+      shopDayBtn.setAttribute("aria-pressed", "true");
+
+      const lang = widget.dataset.shopcalLang;
+      const group = shopDayBtn.dataset.shopGroup;
+      const statusKey = shopDayBtn.dataset.shopStatus;
+      const statusLabel =
+        statusKey === "ship"
+          ? widget.dataset.stShip
+          : statusKey === "return"
+            ? widget.dataset.stReturn
+            : widget.dataset.stBooked;
+
+      const dateEl = widget.querySelector("[data-dyn-selected-date]");
+      const countEl = widget.querySelector("[data-shopcal-count]");
+      const itemsEl = widget.querySelector("[data-shopcal-items]");
+      const panelEl = widget.querySelector("[data-shopcal-panel]");
+
+      if (dateEl) dateEl.textContent = shopDayBtn.dataset.shopDateLabel || "";
+      if (countEl) {
+        countEl.textContent =
+          lang === "th"
+            ? `${group} คิว`
+            : group === "1"
+              ? "1 queue"
+              : `${group} queues`;
+      }
+
+      if (itemsEl) {
+        const frag = document.createDocumentFragment();
+        const rangeText = shopDayBtn.dataset.shopRange || "";
+        frag.appendChild(
+          buildShopQueueItem(widget.dataset.c1Name || "", "S", statusKey, statusLabel || "", rangeText)
+        );
+        if (group === "2") {
+          frag.appendChild(
+            buildShopQueueItem(widget.dataset.c2Name || "", "XS", statusKey, statusLabel || "", rangeText)
+          );
+        }
+        itemsEl.replaceChildren(frag);
+      }
+
+      if (panelEl) {
+        panelEl.classList.remove("is-updating");
+        void panelEl.offsetWidth;
+        panelEl.classList.add("is-updating");
+      }
+      return;
+    }
+
+    const bufferBtn = event.target instanceof Element ? event.target.closest("[data-buffer-action]") : null;
+    if (bufferBtn) {
+      const stage = bufferBtn.closest("[data-buffer-stage]");
+      if (!stage) return;
+      const action = bufferBtn.dataset.bufferAction;
+      const toast = stage.querySelector("[data-buffer-toast]");
+      const isThai = stage.dataset.stageLang === "th";
+
+      if (action === "cancel") {
+        stage.dataset.modalState = "dismissed";
+        if (toast) toast.textContent = isThai ? "ยกเลิกการลงคิวแล้ว" : "Booking cancelled";
+      } else if (action === "confirm") {
+        stage.dataset.modalState = "confirmed";
+        if (toast) toast.textContent = isThai ? "บันทึกคิวแล้ว (ตัวอย่าง)" : "Booking saved (preview)";
+      } else if (action === "replay") {
+        delete stage.dataset.modalState;
+        if (toast) toast.textContent = "";
+      }
     }
   });
 })();

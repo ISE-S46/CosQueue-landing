@@ -117,12 +117,12 @@ function publicDayClass(d: number): string {
 
 <section class="band-problem">
   <div class="container problem-grid">
-    <div class="problem-left">
+    <div class="problem-left" data-reveal>
       <h2 class="problem-title">{t.problem.heading}</h2>
       <p class="problem-closing">{t.problem.closing}</p>
     </div>
 
-    <div class="sheet-mock" aria-hidden="true">
+    <div class="sheet-mock" data-reveal data-reveal-delay="1" aria-hidden="true">
       <div class="sheet-head">
         <span>{t.problem.sheetColCostume}</span>
         <span>{t.problem.sheetColRange}</span>
@@ -153,11 +153,11 @@ function publicDayClass(d: number): string {
 
     <div class="feature-list">
       <article class="feature-row">
-        <div class="feature-copy">
+        <div class="feature-copy" data-reveal>
           <h3>{t.features.noDouble.title}</h3>
           <p>{t.features.noDouble.body}</p>
         </div>
-        <figure class="app-window app-window--on-light" data-shot="no-double" role="img" aria-label={t.features.noDouble.shotAlt}>
+        <figure class="app-window app-window--on-light" data-shot="no-double" data-reveal data-reveal-delay="1" role="img" aria-label={t.features.noDouble.shotAlt}>
           <div class="app-body" aria-hidden="true">
             <div class="app-dialog-header">
               <div>
@@ -204,13 +204,13 @@ function publicDayClass(d: number): string {
       </article>
 
       <article class="feature-row feature-row--reverse">
-        <div class="feature-copy">
+        <div class="feature-copy" data-reveal>
           <h3>{t.features.tooClose.title}</h3>
           <p>{t.features.tooClose.body}</p>
         </div>
-        <figure class="app-window app-window--on-light" data-shot="too-close" role="img" aria-label={t.features.tooClose.shotAlt}>
-          <div class="app-modal-stage" aria-hidden="true">
-            <div class="app-body app-modal-backdrop-ui">
+        <figure class="app-window app-window--on-light" data-shot="too-close" data-reveal data-reveal-delay="1" aria-label={t.features.tooClose.shotAlt}>
+          <div class="app-modal-stage" data-buffer-stage data-stage-lang={langCode}>
+            <div class="app-body app-modal-backdrop-ui" aria-hidden="true">
               <div class="app-dialog-header">
                 <div>
                   <div class="app-dialog-title">
@@ -270,28 +270,35 @@ function publicDayClass(d: number): string {
                 </div>
                 <p class="app-confirm-body" data-dyn-close-warn={langCode}>{t.features.tooClose.mockWarnBody}</p>
                 <div class="app-confirm-actions">
-                  <span class="app-confirm-btn app-confirm-btn--cancel">{t.features.tooClose.mockCancel}</span>
-                  <span class="app-confirm-btn app-confirm-btn--confirm">{t.features.tooClose.mockConfirm}</span>
+                  <button type="button" class="app-confirm-btn app-confirm-btn--cancel" data-buffer-action="cancel">{t.features.tooClose.mockCancel}</button>
+                  <button type="button" class="app-confirm-btn app-confirm-btn--confirm" data-buffer-action="confirm">{t.features.tooClose.mockConfirm}</button>
                 </div>
               </div>
+            </div>
+
+            <div class="app-modal-feedback" aria-live="polite">
+              <span class="app-modal-toast" data-buffer-toast></span>
+              <button type="button" class="app-modal-replay" data-buffer-action="replay">
+                {isThai ? "ดูคำเตือนอีกครั้ง" : "Show warning again"}
+              </button>
             </div>
           </div>
         </figure>
       </article>
 
       <article class="feature-row feature-row--wide">
-        <div class="feature-copy">
+        <div class="feature-copy" data-reveal>
           <h3>{t.features.shipReturn.title}</h3>
           <p>{t.features.shipReturn.body}</p>
         </div>
-        <figure class="app-window app-window--on-light" data-shot="ship-return" role="img" aria-label={t.features.shipReturn.shotAlt}>
-          <div class="app-body" aria-hidden="true">
-            <div class="app-shopcal-layout">
+        <figure class="app-window app-window--on-light" data-shot="ship-return" data-reveal data-reveal-delay="1" aria-label={t.features.shipReturn.shotAlt}>
+          <div class="app-body">
+            <div class="app-shopcal-layout" data-shopcal-widget data-shopcal-lang={langCode} data-c1-name={t.hero.mockCard1Name} data-c2-name={t.hero.mockCard2Name} data-st-ship={t.hero.statusLegend.shipping} data-st-booked={t.hero.statusLegend.booked} data-st-return={t.hero.statusLegend.returning}>
               <div class="app-cal-box">
                 <div class="app-cal-head">
-                  <span>&lsaquo;</span>
+                  <span aria-hidden="true">&lsaquo;</span>
                   <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
-                  <span>&rsaquo;</span>
+                  <span aria-hidden="true">&rsaquo;</span>
                 </div>
                 <div class="app-cal-grid" data-dyn-cal="shop" data-cal-lang={langCode}>
                   {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
@@ -309,24 +316,26 @@ function publicDayClass(d: number): string {
                 </div>
               </div>
 
-              <div class="app-day-panel">
+              <div class="app-day-panel" data-shopcal-panel>
                 <div class="app-day-head app-day-head--split">
                   <span data-dyn-selected-date={langCode}>{t.features.shipReturn.mockSelectedDate}</span>
-                  <span class="app-count-badge app-count-badge--neutral">{t.features.shipReturn.mockQueueCount}</span>
+                  <span class="app-count-badge app-count-badge--neutral" data-shopcal-count>{t.features.shipReturn.mockQueueCount}</span>
                 </div>
-                <div class="app-day-item">
-                  <div class="app-day-item-top">
-                    <span class="app-day-item-name"><strong>{t.hero.mockCard1Name}</strong> <span class="app-tag">S</span></span>
-                    <span class="status-pill status-pill--ship status-pill--bordered"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+                <div class="app-day-items" data-shopcal-items>
+                  <div class="app-day-item">
+                    <div class="app-day-item-top">
+                      <span class="app-day-item-name"><strong>{t.hero.mockCard1Name}</strong> <span class="app-tag">S</span></span>
+                      <span class="status-pill status-pill--ship status-pill--bordered"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+                    </div>
+                    <div class="app-day-range-box" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
                   </div>
-                  <div class="app-day-range-box" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
-                </div>
-                <div class="app-day-item">
-                  <div class="app-day-item-top">
-                    <span class="app-day-item-name"><strong>{t.hero.mockCard2Name}</strong> <span class="app-tag">XS</span></span>
-                    <span class="status-pill status-pill--ship status-pill--bordered"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+                  <div class="app-day-item">
+                    <div class="app-day-item-top">
+                      <span class="app-day-item-name"><strong>{t.hero.mockCard2Name}</strong> <span class="app-tag">XS</span></span>
+                      <span class="status-pill status-pill--ship status-pill--bordered"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+                    </div>
+                    <div class="app-day-range-box" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
                   </div>
-                  <div class="app-day-range-box" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
                 </div>
               </div>
             </div>
@@ -339,7 +348,7 @@ function publicDayClass(d: number): string {
 
 <section class="band-public">
   <div class="container public-grid">
-    <div class="public-copy">
+    <div class="public-copy" data-reveal>
       <h2 class="section-heading">{t.publicShop.heading}</h2>
       <ul class="public-checklist">
         {t.publicShop.points.map((point) => (
@@ -359,7 +368,7 @@ function publicDayClass(d: number): string {
       </a>
     </div>
 
-    <figure class="app-window" data-shot="public-shop" role="img" aria-label={t.publicShop.shotAlt}>
+    <figure class="app-window" data-shot="public-shop" data-reveal data-reveal-delay="1" role="img" aria-label={t.publicShop.shotAlt}>
       <div class="app-body" aria-hidden="true">
         <div>
           <div class="app-dialog-title">
@@ -410,8 +419,8 @@ function publicDayClass(d: number): string {
   <div class="container ownership-grid">
     <h2 class="section-heading">{t.ownership.heading}</h2>
     <ul class="ownership-list">
-      {t.ownership.items.map((item) => (
-        <li>
+      {t.ownership.items.map((item, index) => (
+        <li data-reveal data-reveal-delay={String(index % 2)}>
           <strong>{item.title}</strong>
           <span>{item.body}</span>
         </li>
@@ -425,7 +434,7 @@ function publicDayClass(d: number): string {
     <h2 class="section-heading">{t.start.heading}</h2>
     <ol class="steps-grid">
       {t.start.steps.map((step, index) => (
-        <li class="step-item">
+        <li class="step-item" data-reveal data-reveal-delay={String(index)}>
           <span class="step-num" aria-hidden="true">{index + 1}</span>
           <h3>{step.title}</h3>
           <p>{step.body}</p>

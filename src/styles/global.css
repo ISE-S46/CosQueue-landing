@@ -1741,6 +1741,240 @@ p {
   }
 }
 
+/* ==========================================================================
+   Motion choreography & interactive UI gimmicks
+   ========================================================================== */
+
+@keyframes cosq-hero-in {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes cosq-shake {
+  0%, 100% { transform: translateX(0); }
+  20% { transform: translateX(-5px); }
+  45% { transform: translateX(4px); }
+  70% { transform: translateX(-3px); }
+  88% { transform: translateX(2px); }
+}
+
+@keyframes cosq-panel-swap {
+  from {
+    opacity: 0.45;
+    transform: translateY(4px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.hero-calendar-card {
+  animation: cosq-hero-in 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+}
+
+.hero-calendar-card:hover {
+  transform: translateY(-2px);
+}
+
+.app-window {
+  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 260ms ease;
+}
+
+.app-window:hover {
+  transform: translateY(-2px);
+}
+
+html.js-reveal [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 540ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 540ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html.js-reveal [data-reveal][data-reveal-delay="1"] {
+  transition-delay: 90ms;
+}
+
+html.js-reveal [data-reveal][data-reveal-delay="2"] {
+  transition-delay: 180ms;
+}
+
+html.js-reveal [data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.app-alert-danger--real.is-shaking {
+  animation: cosq-shake 380ms cubic-bezier(0.36, 0.07, 0.19, 0.97) 260ms both;
+}
+
+/* Tactile button & link arrow motion */
+.btn-primary svg,
+.btn-inverse svg,
+.btn-outline-light svg,
+.app-link svg {
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.btn-primary:hover svg,
+.btn-inverse:hover svg {
+  transform: translateX(3px);
+}
+
+.btn-outline-light:hover svg,
+.app-link:hover svg {
+  transform: translate(2px, -2px);
+}
+
+.sheet-row {
+  transition: background-color 160ms ease, transform 160ms ease;
+}
+
+.sheet-row:hover {
+  transform: translateX(2px);
+}
+
+/* Interactive Feature 2 buffer modal transitions */
+.app-modal-backdrop-ui {
+  transition: opacity 240ms ease, filter 240ms ease;
+}
+
+.app-modal-scrim {
+  transition: opacity 220ms ease;
+}
+
+.app-confirm-dialog {
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+}
+
+.app-confirm-btn {
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 120ms ease, filter 150ms ease, background-color 150ms ease;
+}
+
+.app-confirm-btn:hover {
+  filter: brightness(1.12);
+}
+
+.app-confirm-btn:active {
+  transform: scale(0.96);
+}
+
+.app-modal-feedback {
+  position: absolute;
+  left: 0.9rem;
+  right: 0.9rem;
+  bottom: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  border-radius: 0.65rem;
+  background: rgba(24, 24, 29, 0.94);
+  border: 1px solid #353742;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
+  opacity: 0;
+  transform: translateY(8px);
+  pointer-events: none;
+  transition: opacity 220ms ease, transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-modal-toast {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #e4e4ec;
+}
+
+[data-buffer-stage][data-modal-state="confirmed"] .app-modal-toast {
+  color: #4ade80;
+}
+
+.app-modal-replay {
+  padding: 0.32rem 0.68rem;
+  border-radius: 0.42rem;
+  border: 1px solid #494b5a;
+  background: #2b2c36;
+  color: #ffffff;
+  font-family: inherit;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 150ms ease, transform 120ms ease;
+}
+
+.app-modal-replay:hover {
+  background: #373947;
+}
+
+.app-modal-replay:active {
+  transform: scale(0.96);
+}
+
+[data-buffer-stage][data-modal-state] .app-modal-backdrop-ui {
+  opacity: 1;
+  filter: none;
+}
+
+[data-buffer-stage][data-modal-state] .app-modal-scrim {
+  opacity: 0;
+  pointer-events: none;
+}
+
+[data-buffer-stage][data-modal-state] .app-confirm-dialog {
+  opacity: 0;
+  transform: scale(0.94);
+}
+
+[data-buffer-stage][data-modal-state] .app-modal-feedback {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+/* Interactive Feature 3 shop calendar */
+.app-day-items {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.app-day-panel.is-updating {
+  animation: cosq-panel-swap 200ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.app-cal-day--clickable {
+  border: 0;
+  padding: 0;
+  font-family: inherit;
+  cursor: pointer;
+  transition: transform 130ms ease, box-shadow 160ms ease, filter 150ms ease;
+}
+
+.app-cal-day--clickable:hover {
+  filter: brightness(1.18);
+  transform: translateY(-1px);
+}
+
+.app-cal-day--clickable:active {
+  transform: scale(0.95);
+}
+
+.app-cal-day--selected-active {
+  box-shadow: inset 0 0 0 2px #ffffff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,
@@ -1749,5 +1983,10 @@ p {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
+  }
+
+  html.js-reveal [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
   }
 }
