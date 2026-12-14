@@ -46,7 +46,7 @@ export const th = {
     sheetColNote: "ปัญหาที่เกิดบ่อย",
     sheetRow1Costume: "ชุดตัวละคร A",
     sheetRow1Use: "19",
-    sheetRow1Return: "21",
+    sheetRow1Return: "23",
     sheetRow1Tag: "คนละวัน ดูเหมือนได้",
     sheetRow2Costume: "ชุดตัวละคร A",
     sheetRow2Use: "22",

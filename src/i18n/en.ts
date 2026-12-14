@@ -48,7 +48,7 @@ export const en = {
     sheetColNote: "What slips",
     sheetRow1Costume: "Character Set A",
     sheetRow1Use: "19",
-    sheetRow1Return: "21",
+    sheetRow1Return: "23",
     sheetRow1Tag: "Looks separate",
     sheetRow2Costume: "Character Set A",
     sheetRow2Use: "22",
