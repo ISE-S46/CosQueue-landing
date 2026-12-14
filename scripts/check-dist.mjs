@@ -7,12 +7,6 @@ const distDir = resolve("dist");
 const appOrigin = (process.env.PUBLIC_APP_URL || "https://app.cosqueue.com").replace(/\/+$/, "");
 const facebookUrl = process.env.PUBLIC_FACEBOOK_URL || "https://www.facebook.com/";
 const instagramUrl = process.env.PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/";
-const rawSlug = (process.env.PUBLIC_DEMO_SHOP_SLUG ?? "").trim();
-const demoShopUrl = !rawSlug
-  ? null
-  : /^https?:\/\//i.test(rawSlug)
-    ? rawSlug.replace(/\/+$/, "")
-    : `${appOrigin}/${encodeURIComponent(rawSlug.replace(/^\/+/, ""))}`;
 const tourUrl = `${appOrigin}/tour`;
 
 const pages = [
@@ -35,7 +29,6 @@ const allowedExternalHrefs = new Set([
   facebookUrl,
   instagramUrl,
   "mailto:contact@mail.cosqueue.com",
-  ...(demoShopUrl ? [demoShopUrl] : []),
 ]);
 
 function extractAttrValues(html, attr) {
@@ -96,15 +89,7 @@ for (const page of pages) {
       `${page.file} missing English reassurance line`
     );
     assert.ok(hrefs.includes(tourUrl), `${page.file} must link to ${tourUrl}`);
-
-    if (demoShopUrl) {
-      assert.ok(hrefs.includes(demoShopUrl), `${page.file} must link to ${demoShopUrl}`);
-      assert.ok(html.includes("ดูตัวอย่าง"), `${page.file} missing Thai demo link`);
-      assert.ok(html.includes("See an example"), `${page.file} missing English demo link`);
-    } else {
-      assert.ok(!html.includes("ดูตัวอย่าง"), `${page.file} must hide Thai demo link when slug unset`);
-      assert.ok(!html.includes("See an example"), `${page.file} must hide English demo link when slug unset`);
-    }
+    assert.ok(hrefs.includes(appOrigin), `${page.file} must link to ${appOrigin}`);
   }
 
   if (page.kind === "legal") {

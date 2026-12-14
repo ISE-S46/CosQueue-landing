@@ -1,6 +1,6 @@
 ---
 import type { Copy } from "../i18n/th";
-import { appUrl, demoShopUrl, facebookUrl, instagramUrl, tourUrl } from "../lib/links";
+import { appUrl, facebookUrl, instagramUrl, tourUrl } from "../lib/links";
 
 interface Props {
   t: Copy;
@@ -320,18 +320,12 @@ function publicDayClass(d: number): string {
           </li>
         ))}
       </ul>
-      {demoShopUrl && (
-        <a class="btn-outline-light" href={demoShopUrl}>
-          {t.publicShop.demoLink}
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </a>
-      )}
-      <p class="renter-signpost">
-        <span>{t.publicShop.renterHint}</span>
-        <a href={appUrl()}>{t.publicShop.renterLink} &nearr;</a>
-      </p>
+      <a class="btn-outline-light" href={appUrl()}>
+        {t.nav.openApp}
+        <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+          <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+        </svg>
+      </a>
     </div>
 
     <figure class="app-window" data-shot="public-shop" role="img" aria-label={t.publicShop.shotAlt}>

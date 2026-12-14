@@ -26,11 +26,6 @@ export default defineConfig({
         url: true,
         default: "https://www.instagram.com/",
       }),
-      PUBLIC_DEMO_SHOP_SLUG: envField.string({
-        context: "client",
-        access: "public",
-        optional: true,
-      }),
     },
   },
 });

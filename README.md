@@ -17,10 +17,9 @@ Create your own `.env` locally (never committed) or set these in Cloudflare buil
 
 | Variable | Purpose | Default when unset |
 | --- | --- | --- |
-| `PUBLIC_APP_URL` | App origin for the tour, demo shop, and "Open CosQueue" links | `https://app.cosqueue.com` |
+| `PUBLIC_APP_URL` | App origin for the tour and "Open CosQueue" links | `https://app.cosqueue.com` |
 | `PUBLIC_FACEBOOK_URL` | CosQueue Facebook Page URL | `https://www.facebook.com/` |
 | `PUBLIC_INSTAGRAM_URL` | CosQueue Instagram URL | `https://www.instagram.com/` |
-| `PUBLIC_DEMO_SHOP_SLUG` | Demo shop slug for the "See an example" link (same value as `VITE_DEMO_SHOP_SLUG`) | Unset (hides the example link) |
 
 ## Legal version lockstep
 
