@@ -1,7 +1,7 @@
 import type { Copy } from "./th";
 
 export const en = {
-  siteTitle: "CosQueue — Your shop's own costume booking queue",
+  siteTitle: "CosQueue | Your shop's own costume booking queue",
   skipToContent: "Skip to main content",
   nav: {
     openApp: "Open CosQueue",
@@ -33,19 +33,19 @@ export const en = {
     mockMonthLabel: "November 2026",
   },
   problem: {
-    heading: "One admin plus a Google Sheet — one slipped queue hurts the whole rental.",
+    heading: "One admin plus a Google Sheet. One slipped queue hurts the whole rental.",
     lead: "Most small rental shops run on one person answering page chats, updating spreadsheets, packing parcels, and handling laundry. Once bookings pick up, dates slip fast.",
     pain1Title: "Accidental double bookings",
     pain1Body: "Jumping between page chats and spreadsheet tabs makes it one missed row away from booking the same costume twice.",
     pain2Title: "Bookings packed too close to clean",
-    pain2Body: "A costume returns yesterday and ships again today—leaving no buffer to wash, inspect, or ship on time.",
+    pain2Body: "A costume returns yesterday and ships again today, leaving no buffer to wash, inspect, or ship on time.",
     closing: "CosQueue replaces the spreadsheet with a dedicated queue for every costume and every ship/return day, without moving customers off your own page.",
   },
   features: {
     heading: "What CosQueue handles for your shop",
     noDouble: {
       title: "No double booking, enforced by the database",
-      body: "When adding a queue for the same costume, overlapping shipping-to-return dates are rejected automatically—no more cross-checking rows by eye.",
+      body: "When adding a queue for the same costume, overlapping shipping-to-return dates are rejected automatically. No more cross-checking rows by eye.",
       shotAlt: "Preview of the CosQueue admin queue dialog rejecting an overlapping booking range",
       mockSubtitle: "Manage queue for this costume",
       mockFormShip: "Shipping Date",
@@ -54,7 +54,7 @@ export const en = {
       mockExistingRange: "26 Nov 2026 - 29 Nov 2026",
       mockAttemptShip: "28 Nov 2026",
       mockAttemptReturn: "30 Nov 2026",
-      mockErrorText: "Overlaps existing queue (26–29 Nov) — booking rejected",
+      mockErrorText: "Overlaps existing queue (26–29 Nov). Booking rejected.",
     },
     tooClose: {
       title: "Too-close bookings are flagged before you confirm",
@@ -77,7 +77,7 @@ export const en = {
   },
   publicShop: {
     heading: "Customers check free dates themselves",
-    body: "Your shop gets a public page where customers open any costume's availability calendar without creating an account—seeing open vs. booked dates clearly, then tapping straight into your page chat to book.",
+    body: "Your shop gets a public page where customers open any costume's availability calendar without creating an account. They see open vs. booked dates clearly, then tap straight into your page chat to book.",
     demoLink: "See an example",
     shotAlt: "Preview of the CosQueue public costume availability dialog showing open vs booked dates and the Book with shop button",
     mockSubtitle: "Rental queue calendar (shipping day through return day)",
@@ -136,7 +136,7 @@ export const en = {
   legal: {
     termsTitle: "Terms of Service",
     privacyTitle: "Privacy Policy",
-    draftNotice: "Draft — this document still contains [ ] placeholders and ⚠️ items to be filled and verified before public launch.",
+    draftNotice: "Draft: this document still contains [ ] placeholders and ⚠️ items to be filled and verified before public launch.",
     lastUpdated: "Last updated",
     versionLabel: "Version",
   },
