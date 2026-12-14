@@ -164,30 +164,43 @@ function publicDayClass(d: number): string {
             <div class="app-dialog-header">
               <div>
                 <div class="app-dialog-title">
-                  <span>{t.hero.mockCard1Name}</span>
-                  <span class="app-tag">S</span>
+                  <span>{t.features.noDouble.mockDialogTitle}</span>
                 </div>
-                <div class="app-dialog-sub">{t.features.noDouble.mockSubtitle}</div>
+                <div class="app-dialog-sub">{t.features.noDouble.mockDialogSubtitle}</div>
               </div>
+              <span class="app-dialog-close">&times;</span>
             </div>
 
-            <div class="app-upcoming">
-              <div class="app-upcoming-title">{t.features.noDouble.mockExistingLabel}</div>
-              <div class="app-upcoming-item" data-dyn-q2={langCode}>{t.features.noDouble.mockExistingRange}</div>
+            <div class="app-alert-danger app-alert-danger--real">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
+                <path d="M12 8v5M12 16.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              </svg>
+              <span data-dyn-overlap-err={langCode}>{t.features.noDouble.mockErrorText}</span>
             </div>
 
             <div class="app-form-pair">
               <div class="app-field">
-                <span class="app-field-label">{t.features.noDouble.mockFormShip}</span>
-                <span class="app-field-input app-field-input--error" data-dyn-attempt-ship={langCode}>{t.features.noDouble.mockAttemptShip}</span>
+                <span class="app-field-label app-field-label--strong">{t.features.noDouble.mockFormShip}</span>
+                <span class="app-field-input app-field-input--error">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="2" />
+                    <path d="M8 2v4M16 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <span data-dyn-attempt-ship={langCode}>{t.features.noDouble.mockAttemptShip}</span>
+                </span>
               </div>
               <div class="app-field">
-                <span class="app-field-label">{t.features.noDouble.mockFormReturn}</span>
-                <span class="app-field-input app-field-input--error" data-dyn-attempt-return={langCode}>{t.features.noDouble.mockAttemptReturn}</span>
+                <span class="app-field-label app-field-label--strong">{t.features.noDouble.mockFormReturn}</span>
+                <span class="app-field-input app-field-input--error">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                    <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="2" />
+                    <path d="M8 2v4M16 2v4M3 10h18" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                  </svg>
+                  <span data-dyn-attempt-return={langCode}>{t.features.noDouble.mockAttemptReturn}</span>
+                </span>
               </div>
             </div>
-
-            <div class="app-alert-danger" data-dyn-overlap-err={langCode}>{t.features.noDouble.mockErrorText}</div>
           </div>
         </figure>
       </article>
