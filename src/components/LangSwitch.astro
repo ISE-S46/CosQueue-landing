@@ -1,0 +1,23 @@
+---
+interface Props {
+  lang: "th" | "en";
+  twinPath: string;
+  label: string;
+}
+
+const { lang, twinPath, label } = Astro.props;
+---
+
+<nav class="lang-switch" aria-label={label}>
+  {lang === "th" ? (
+    <>
+      <span class="lang-switch__item lang-switch__item--active" aria-current="page">TH</span>
+      <a class="lang-switch__item" href={twinPath} hreflang="en" lang="en">EN</a>
+    </>
+  ) : (
+    <>
+      <a class="lang-switch__item" href={twinPath} hreflang="th" lang="th">TH</a>
+      <span class="lang-switch__item lang-switch__item--active" aria-current="page">EN</span>
+    </>
+  )}
+</nav>

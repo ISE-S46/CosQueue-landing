@@ -1,0 +1,219 @@
+---
+import type { Copy } from "../i18n/th";
+import { demoShopUrl, tourUrl } from "../lib/links";
+
+interface Props {
+  t: Copy;
+}
+
+const { t } = Astro.props;
+---
+
+<section class="hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <h1 class="hero-title">{t.hero.headline}</h1>
+      <p class="hero-lead">{t.hero.lead}</p>
+      <div class="hero-cta-group">
+        <a class="btn-primary" href={tourUrl}>
+          {t.hero.cta}
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+            <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+        <p class="hero-reassurance">{t.hero.reassurance}</p>
+      </div>
+    </div>
+
+    <figure class="shot-frame" data-shot="hero" role="img" aria-label={t.hero.shotAlt}>
+      <div class="shot-chrome" aria-hidden="true">
+        <span class="shot-dots"><span></span><span></span><span></span></span>
+        <span>{t.hero.shotTitle}</span>
+      </div>
+      <div class="shot-body" aria-hidden="true">
+        <div class="mock-row">
+          <strong>{t.hero.shotCostumeA}</strong>
+          <span class="mock-badge mock-badge--brand">{t.hero.shotStatusBooked}</span>
+        </div>
+        <div class="mock-row mock-row--warn">
+          <strong>{t.hero.shotCostumeB}</strong>
+          <span class="mock-badge mock-badge--warn">{t.hero.shotStatusBuffer}</span>
+        </div>
+        <div class="mock-row mock-row--ok">
+          <strong>{t.hero.shotCostumeC}</strong>
+          <span class="mock-badge mock-badge--ok">{t.hero.shotStatusFree}</span>
+        </div>
+      </div>
+      <figcaption class="shot-caption">{t.hero.shotCaption}</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="band-problem">
+  <div class="container problem-grid">
+    <h2 class="problem-title">{t.problem.heading}</h2>
+    <div class="problem-body">
+      <p>{t.problem.p1}</p>
+      <p><strong>{t.problem.p2}</strong></p>
+    </div>
+  </div>
+</section>
+
+<section class="band-features">
+  <div class="container">
+    <h2 class="section-heading">{t.features.heading}</h2>
+
+    <div class="feature-list">
+      <article class="feature-row">
+        <div class="feature-copy">
+          <h3>{t.features.noDouble.title}</h3>
+          <p>{t.features.noDouble.body}</p>
+        </div>
+        <figure class="shot-frame" data-shot="no-double" role="img" aria-label={t.features.noDouble.shotAlt}>
+          <div class="shot-chrome" aria-hidden="true">
+            <span class="shot-dots"><span></span><span></span><span></span></span>
+            <span>{t.features.noDouble.shotTitle}</span>
+          </div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="mock-row">
+              <span>{t.features.noDouble.shotExisting}</span>
+              <span class="mock-badge mock-badge--brand">18–20</span>
+            </div>
+            <div class="mock-row mock-row--conflict">
+              <strong>{t.features.noDouble.shotBlocked}</strong>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="feature-row feature-row--reverse">
+        <div class="feature-copy">
+          <h3>{t.features.tooClose.title}</h3>
+          <p>{t.features.tooClose.body}</p>
+        </div>
+        <figure class="shot-frame" data-shot="too-close" role="img" aria-label={t.features.tooClose.shotAlt}>
+          <div class="shot-chrome" aria-hidden="true">
+            <span class="shot-dots"><span></span><span></span><span></span></span>
+            <span>{t.features.tooClose.shotTitle}</span>
+          </div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="mock-cal">
+              <span>10</span>
+              <span class="cal-booked">11</span>
+              <span class="cal-booked">12</span>
+              <span class="cal-buffer">13</span>
+              <span class="cal-buffer">14</span>
+              <span class="cal-free">15</span>
+              <span class="cal-free">16</span>
+            </div>
+            <div class="mock-row mock-row--warn">
+              <span>{t.features.tooClose.shotDetail}</span>
+              <span class="mock-badge mock-badge--warn">{t.features.tooClose.shotBadge}</span>
+            </div>
+          </div>
+        </figure>
+      </article>
+
+      <article class="feature-row">
+        <div class="feature-copy">
+          <h3>{t.features.shipReturn.title}</h3>
+          <p>{t.features.shipReturn.body}</p>
+        </div>
+        <figure class="shot-frame" data-shot="ship-return" role="img" aria-label={t.features.shipReturn.shotAlt}>
+          <div class="shot-chrome" aria-hidden="true">
+            <span class="shot-dots"><span></span><span></span><span></span></span>
+            <span>{t.features.shipReturn.shotTitle}</span>
+          </div>
+          <div class="shot-body" aria-hidden="true">
+            <div class="mock-row">
+              <strong>{t.features.shipReturn.shotShipToday}</strong>
+              <span class="mock-badge mock-badge--brand">Ship</span>
+            </div>
+            <div class="mock-row">
+              <strong>{t.features.shipReturn.shotReturnTomorrow}</strong>
+              <span class="mock-badge mock-badge--ok">Return</span>
+            </div>
+            <div class="mock-row">
+              <span>{t.features.shipReturn.shotDigest}</span>
+            </div>
+          </div>
+        </figure>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="band-public">
+  <div class="container public-grid">
+    <div class="public-copy">
+      <h2 class="section-heading">{t.publicShop.heading}</h2>
+      <p>{t.publicShop.body}</p>
+      {demoShopUrl && (
+        <a class="btn-secondary" href={demoShopUrl}>
+          {t.publicShop.demoLink}
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+            <path d="M4.5 11.5L11.5 4.5M11.5 4.5H6M11.5 4.5V10" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+      )}
+    </div>
+
+    <figure class="shot-frame" data-shot="public-shop" role="img" aria-label={t.publicShop.shotAlt}>
+      <div class="shot-chrome" aria-hidden="true">
+        <span class="shot-dots"><span></span><span></span><span></span></span>
+        <span>{t.publicShop.shotTitle}</span>
+      </div>
+      <div class="shot-body" aria-hidden="true">
+        <div class="mock-cal">
+          <span class="cal-free">17</span>
+          <span class="cal-booked">18</span>
+          <span class="cal-booked">19</span>
+          <span class="cal-booked">20</span>
+          <span class="cal-buffer">21</span>
+          <span class="cal-free">22</span>
+          <span class="cal-free">23</span>
+        </div>
+        <div class="mock-row mock-row--ok">
+          <span>{t.publicShop.shotCaption}</span>
+        </div>
+      </div>
+    </figure>
+  </div>
+</section>
+
+<section class="band-ownership">
+  <div class="container ownership-grid">
+    <h2 class="section-heading">{t.ownership.heading}</h2>
+    <ul class="ownership-list">
+      {t.ownership.items.map((item) => (
+        <li>
+          <strong>{item.title}</strong>
+          <span>{item.body}</span>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
+
+<section class="band-start">
+  <div class="container">
+    <h2 class="section-heading">{t.start.heading}</h2>
+    <ol class="steps-grid">
+      {t.start.steps.map((step, index) => (
+        <li class="step-item">
+          <span class="step-num" aria-hidden="true">{index + 1}</span>
+          <h3>{step.title}</h3>
+          <p>{step.body}</p>
+          {"cta" in step && step.cta && (
+            <a class="btn-inverse" href={tourUrl}>
+              {step.cta}
+              <svg width="16" height="16" viewBox="0 0 18 18" fill="none" aria-hidden="true">
+                <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </a>
+          )}
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
