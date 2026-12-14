@@ -105,10 +105,10 @@ function publicDayClass(d: number): string {
             <span class="status-dot"></span>{t.hero.statusLegend.returning}
           </button>
         </div>
-        <div class="app-upcoming">
+        <div class="app-upcoming" data-upcoming-scope="admin">
           <div class="app-upcoming-title">{t.features.noDouble.mockExistingLabel}</div>
           <div class="app-upcoming-item" data-dyn-q1={langCode}>{t.hero.mockCard1Range}</div>
-          <div class="app-upcoming-item app-upcoming-item--bar app-upcoming-item--ship" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
+          <div class="app-upcoming-item" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
         </div>
       </div>
     </figure>
@@ -397,10 +397,10 @@ function publicDayClass(d: number): string {
           <span class="app-public-legend-item"><span class="status-dot status-dot--booked"></span>{t.hero.statusLegend.booked}</span>
         </div>
 
-        <div class="app-upcoming">
+        <div class="app-upcoming" data-upcoming-scope="public">
           <div class="app-upcoming-title">{t.publicShop.mockUpcoming}</div>
-          <div class="app-upcoming-item app-upcoming-item--bar app-upcoming-item--booked" data-dyn-q1={langCode}>{t.hero.mockCard1Range}</div>
-          <div class="app-upcoming-item app-upcoming-item--bar app-upcoming-item--booked" data-dyn-q2={langCode}>{t.publicShop.mockUpcomingRange}</div>
+          <div class="app-upcoming-item" data-dyn-q1={langCode}>{t.hero.mockCard1Range}</div>
+          <div class="app-upcoming-item" data-dyn-q2={langCode}>{t.publicShop.mockUpcomingRange}</div>
         </div>
 
         <div class="app-messenger-btn">

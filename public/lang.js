@@ -71,12 +71,38 @@
       el.textContent = fmtMonthHeader(el.dataset.dynMonth);
     });
 
+    const todayMs = dayMs(new Date(year, month, todayDate));
+
+    function applyUpcomingBar(el, startMs, endMs) {
+      const scope = el.closest("[data-upcoming-scope]")?.dataset.upcomingScope;
+      if (!scope) return;
+      el.classList.remove(
+        "app-upcoming-item--bar",
+        "app-upcoming-item--ship",
+        "app-upcoming-item--booked",
+        "app-upcoming-item--return"
+      );
+      if (todayMs < startMs || todayMs > endMs) return;
+      el.classList.add("app-upcoming-item--bar");
+      if (scope === "public") {
+        el.classList.add("app-upcoming-item--booked");
+      } else if (todayMs === startMs) {
+        el.classList.add("app-upcoming-item--ship");
+      } else if (todayMs === endMs) {
+        el.classList.add("app-upcoming-item--return");
+      } else {
+        el.classList.add("app-upcoming-item--booked");
+      }
+    }
+
     document.querySelectorAll("[data-dyn-q1]").forEach((el) => {
       el.textContent = fmtRange(el.dataset.dynQ1, q1Start, q1End);
+      applyUpcomingBar(el, q1S, q1E);
     });
 
     document.querySelectorAll("[data-dyn-q2]").forEach((el) => {
       el.textContent = fmtRange(el.dataset.dynQ2, q2Start, q2End);
+      applyUpcomingBar(el, q2S, q2E);
     });
 
     document.querySelectorAll("[data-dyn-attempt-ship]").forEach((el) => {
