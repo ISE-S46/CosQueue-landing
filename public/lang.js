@@ -178,7 +178,8 @@
           s.append(document.createTextNode(labelText));
           const c = document.createElement("span");
           c.className = "app-cal-count";
-          c.textContent = "1";
+          const t = dayMs(cellDate);
+          c.textContent = t >= q2S && t <= q2E ? "2" : "1";
           s.appendChild(c);
         } else {
           s.textContent = labelText;

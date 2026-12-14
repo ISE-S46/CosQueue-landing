@@ -79,7 +79,7 @@ export const en = {
       mockSearchPlaceholder: "Search costume, customer, or note...",
       mockTodayBtn: "Today",
       mockSelectedDate: "17 December 2026",
-      mockQueueCount: "1 queue",
+      mockQueueCount: "2 queues",
       mockDigestNote: "Optional daily shipping email for today & tomorrow (toggle in Settings)",
     },
   },

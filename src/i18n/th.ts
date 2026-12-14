@@ -77,7 +77,7 @@ export const th = {
       mockSearchPlaceholder: "ค้นหาชื่อชุด ชื่อลูกค้า หรือหมายเหตุ...",
       mockTodayBtn: "วันนี้",
       mockSelectedDate: "17 ธันวาคม 2026",
-      mockQueueCount: "1 คิว",
+      mockQueueCount: "2 คิว",
       mockDigestNote: "อีเมลสรุปคิวส่งวันนี้และพรุ่งนี้ (เลือกเปิด–ปิดได้ในหน้าตั้งค่า)",
     },
   },

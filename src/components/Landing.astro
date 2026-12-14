@@ -34,7 +34,8 @@ function shopCalDayClass(d: number): string {
 }
 
 function shopCalCount(d: number): string | null {
-  if ((d >= 3 && d <= 11) || (d >= 17 && d <= 25)) return "1";
+  if (d >= 3 && d <= 11) return "1";
+  if (d >= 17 && d <= 25) return "2";
   return null;
 }
 
@@ -272,6 +273,13 @@ function publicDayClass(d: number): string {
                 <div class="app-day-item">
                   <div class="app-day-item-top">
                     <span class="app-day-item-name"><strong>{t.hero.mockCard1Name}</strong> <span class="app-tag">S</span></span>
+                    <span class="status-pill status-pill--ship status-pill--bordered"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+                  </div>
+                  <div class="app-day-range-box" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
+                </div>
+                <div class="app-day-item">
+                  <div class="app-day-item-top">
+                    <span class="app-day-item-name"><strong>{t.hero.mockCard2Name}</strong> <span class="app-tag">XS</span></span>
                     <span class="status-pill status-pill--ship status-pill--bordered"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
                   </div>
                   <div class="app-day-range-box" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
