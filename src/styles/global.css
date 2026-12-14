@@ -153,15 +153,15 @@ p {
   left: 0.75rem;
 }
 
-/* Header — clean daylight bar matching CosQueue's light palette */
+/* Header — dark navbar matching the real CosQueue app */
 .site-header {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(255, 255, 255, 0.96);
+  background: rgba(20, 19, 32, 0.94);
   backdrop-filter: blur(10px);
-  border-bottom: 1px solid var(--border);
-  color: var(--ink);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--app-fg);
 }
 
 .header-inner {
@@ -179,7 +179,7 @@ p {
   font-weight: 800;
   font-size: 1.18rem;
   letter-spacing: -0.03em;
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .brand-lockup {
@@ -189,7 +189,7 @@ p {
 }
 
 .brand-queue {
-  color: var(--brand);
+  color: var(--brand-bright);
 }
 
 .brand-dot {
@@ -209,20 +209,19 @@ p {
   gap: 0.375rem;
   padding: 0.48rem 0.95rem;
   border-radius: var(--radius-sm);
-  border: 1px solid var(--border);
-  background: var(--bg);
-  color: var(--ink);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
   font-size: 0.875rem;
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
-  transition: border-color 180ms ease, background-color 180ms ease, color 180ms ease;
+  transition: border-color 180ms ease, background-color 180ms ease;
 }
 
 .app-link:hover {
-  border-color: var(--brand);
-  background: var(--surface);
-  color: var(--brand);
+  border-color: var(--brand-bright);
+  background: rgba(91, 63, 217, 0.28);
 }
 
 /* Language switch — compact pill matching the real CosQueue navbar */
@@ -231,8 +230,8 @@ p {
   align-items: center;
   padding: 2px;
   border-radius: 999px;
-  border: 1px solid var(--border);
-  background: var(--surface);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  background: rgba(255, 255, 255, 0.06);
   font-size: 0.78rem;
   font-weight: 600;
 }
@@ -246,7 +245,7 @@ p {
   background: transparent;
   font: inherit;
   cursor: pointer;
-  color: var(--ink-muted);
+  color: var(--app-muted);
   line-height: 1;
   display: inline-flex;
   align-items: center;
@@ -261,13 +260,12 @@ p {
 }
 
 .lang-switch__item:hover {
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .lang-switch__item--active {
-  background: var(--bg);
-  color: var(--ink);
-  box-shadow: 0 1px 2px rgba(26, 24, 48, 0.1);
+  background: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
 }
 
 /* Buttons */
@@ -343,13 +341,17 @@ p {
 }
 
 /* ==========================================================================
-   HERO — Daylight Lavender Stage (flat surface, zero gradients)
+   HERO — Architectural Ink + Calendar Hairline Grid (zero glow blobs)
    ========================================================================== */
 .hero {
-  background: var(--surface);
-  color: var(--ink);
+  background-color: #161428;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  color: #ffffff;
   padding-block: clamp(2.75rem, 5.5vw, 4.75rem) clamp(3.25rem, 6.5vw, 5.25rem);
-  border-bottom: 1px solid var(--border);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .hero-split {
@@ -374,7 +376,7 @@ p {
   font-weight: 800;
   line-height: 1.14;
   letter-spacing: -0.032em;
-  color: var(--ink);
+  color: #ffffff;
 }
 
 .hero-title-accent {
@@ -383,12 +385,12 @@ p {
   line-height: 1.25;
   margin-top: 0.25rem;
   letter-spacing: -0.02em;
-  color: var(--brand);
+  color: var(--brand-bright);
 }
 
 .hero-subtitle {
   font-size: clamp(1rem, 1.35vw, 1.125rem);
-  color: var(--ink-muted);
+  color: #d3ceec;
   max-width: 44ch;
   line-height: 1.55;
 }
@@ -402,14 +404,14 @@ p {
 
 .hero-reassurance {
   font-size: 0.92rem;
-  color: var(--ink-muted);
+  color: #b4add4;
   max-width: 44ch;
   line-height: 1.55;
 }
 
 .hero-calendar-card {
   width: 100%;
-  box-shadow: var(--shadow-card);
+  box-shadow: var(--shadow-stage);
 }
 
 .app-cal-grid--full .app-cal-day {
@@ -1042,10 +1044,10 @@ p {
 }
 
 /* ==========================================================================
-   PROBLEM BAND — Clean white surface contrasting against Lavender Hero
+   PROBLEM BAND — Soft lavender editorial spread
    ========================================================================== */
 .band-problem {
-  background: var(--bg);
+  background: var(--surface);
   color: var(--ink);
   padding-block: clamp(3.75rem, 7.5vw, 5.75rem);
   border-bottom: 1px solid var(--border);
@@ -1195,10 +1197,14 @@ p {
 }
 
 /* ==========================================================================
-   PUBLIC SHOP SHOWCASE — Flat matte deep-ink stage (zero gradients)
+   PUBLIC SHOP SHOWCASE — Architectural Ink + Calendar Hairline Grid
    ========================================================================== */
 .band-public {
-  background: var(--stage);
+  background-color: #161428;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+  background-size: 64px 64px;
   color: #ffffff;
   padding-block: clamp(4.25rem, 8vw, 6.5rem);
 }
