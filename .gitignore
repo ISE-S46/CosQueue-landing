@@ -18,8 +18,10 @@ pnpm-debug.log*
 .env
 .env.*
 
-# local impeccable config
+# local impeccable config and generated review/cache files
 .impeccable/config.local.json
+.impeccable/hook.cache.json
+.impeccable/review/
 
 # macOS-specific files
 .DS_Store
