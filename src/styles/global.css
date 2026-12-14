@@ -908,6 +908,7 @@ p {
 }
 
 .app-upcoming-item {
+  position: relative;
   padding: 0.65rem 0.85rem;
   border-radius: 0.55rem;
   background: var(--app-card);
@@ -915,6 +916,28 @@ p {
   color: #ffffff;
   font-size: 0.82rem;
   font-weight: 700;
+}
+
+.app-upcoming-item--bar {
+  padding-left: 1.3rem;
+}
+
+.app-upcoming-item--bar::before {
+  content: "";
+  position: absolute;
+  left: 0.55rem;
+  top: 0.42rem;
+  bottom: 0.42rem;
+  width: 3.5px;
+  border-radius: 999px;
+}
+
+.app-upcoming-item--ship::before {
+  background: var(--st-ship-dot);
+}
+
+.app-upcoming-item--booked::before {
+  background: var(--st-booked-dot);
 }
 
 .app-alert-danger {
