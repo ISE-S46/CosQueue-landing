@@ -127,11 +127,11 @@ const { t } = Astro.props;
           <div class="shot-body" aria-hidden="true">
             <div class="mock-row">
               <strong>{t.features.shipReturn.shotShipToday}</strong>
-              <span class="mock-badge mock-badge--brand">Ship</span>
+              <span class="mock-badge mock-badge--brand">{t.features.shipReturn.shotShipBadge}</span>
             </div>
             <div class="mock-row">
               <strong>{t.features.shipReturn.shotReturnTomorrow}</strong>
-              <span class="mock-badge mock-badge--ok">Return</span>
+              <span class="mock-badge mock-badge--ok">{t.features.shipReturn.shotReturnBadge}</span>
             </div>
             <div class="mock-row">
               <span>{t.features.shipReturn.shotDigest}</span>

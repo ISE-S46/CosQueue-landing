@@ -890,6 +890,36 @@ p {
 }
 
 /* Responsive */
+@media (max-width: 32rem) {
+  .header-inner {
+    gap: 0.5rem;
+  }
+
+  .brand-link {
+    font-size: 1rem;
+    gap: 0.4rem;
+  }
+
+  .header-actions {
+    gap: 0.4rem;
+    flex-wrap: nowrap;
+  }
+
+  .app-link {
+    padding: 0.42rem 0.65rem;
+    font-size: 0.8rem;
+    white-space: nowrap;
+  }
+
+  .lang-switch {
+    font-size: 0.75rem;
+  }
+
+  .lang-switch__item {
+    padding: 0.24rem 0.42rem;
+  }
+}
+
 @media (max-width: 56rem) {
   .hero-grid,
   .problem-grid,
