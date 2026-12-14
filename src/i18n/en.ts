@@ -96,11 +96,11 @@ export const en = {
       "Open and booked dates at a glance",
       "Tap straight into your page chat to book",
     ],
-    shotAlt: "Preview of the CosQueue public costume availability dialog showing open vs booked dates and the Book with shop button",
+    shotAlt: "Preview of the CosQueue public costume availability dialog showing open vs booked dates and the DM to Book button",
     mockSubtitle: "Rental queue calendar (shipping day through return day)",
     mockUpcoming: "Upcoming queue",
     mockUpcomingRange: "17 Dec 2026 - 25 Dec 2026",
-    mockBookCta: "Book with shop",
+    mockBookCta: "DM to Book",
   },
   ownership: {
     heading: "It stays yours",
