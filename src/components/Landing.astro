@@ -1,6 +1,6 @@
 ---
 import type { Copy } from "../i18n/th";
-import { demoShopUrl, tourUrl } from "../lib/links";
+import { appUrl, demoShopUrl, facebookUrl, instagramUrl, tourUrl } from "../lib/links";
 
 interface Props {
   t: Copy;
@@ -15,12 +15,9 @@ const novDays = Array.from({ length: 30 }, (_, i) => i + 1);
 const decOverflow = [1, 2, 3, 4, 5];
 
 function heroDayClass(d: number): string {
-  if (d >= 1 && d <= 4) return "app-cal-day app-cal-day--booked";
-  if (d === 5) return "app-cal-day app-cal-day--return";
-  if (d === 26) return "app-cal-day app-cal-day--ship";
-  if (d === 27 || d === 28) return "app-cal-day app-cal-day--booked";
-  if (d === 29) return "app-cal-day app-cal-day--booked app-cal-day--selected";
-  if (d === 30) return "app-cal-day app-cal-day--return";
+  if (d === 1 || d === 26) return "app-cal-day app-cal-day--ship";
+  if ((d >= 2 && d <= 4) || d === 27 || d === 28 || d === 29) return "app-cal-day app-cal-day--booked";
+  if (d === 5 || d === 30) return "app-cal-day app-cal-day--return";
   return "app-cal-day";
 }
 
@@ -34,8 +31,8 @@ function bufferDayClass(d: number): string {
   if (d === 10) return "app-cal-day app-cal-day--ship";
   if (d === 11) return "app-cal-day app-cal-day--booked";
   if (d === 12) return "app-cal-day app-cal-day--return";
-  if (d === 13 || d === 14) return "app-cal-day app-cal-day--buffer";
-  if (d === 15) return "app-cal-day app-cal-day--today";
+  if (d === 13) return "app-cal-day app-cal-day--conflict";
+  if (d === 14) return "app-cal-day app-cal-day--buffer";
   return "app-cal-day";
 }
 
@@ -52,6 +49,7 @@ function publicDayClass(d: number): string {
         <span>{t.hero.headlineMain}</span>
         <span class="hero-title-accent">{t.hero.headlineAccent}</span>
       </h1>
+      <p class="hero-subtitle">{t.hero.subtitle}</p>
       <div class="hero-cta-group">
         <a class="btn-primary" href={tourUrl}>
           {t.hero.cta}
@@ -90,6 +88,7 @@ function publicDayClass(d: number): string {
           <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
           <span class="status-pill status-pill--chip status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
         </div>
+        <div class="app-cal-hint">{t.hero.mockCountHint}</div>
       </div>
     </figure>
   </div>
@@ -242,6 +241,10 @@ function publicDayClass(d: number): string {
           </svg>
         </a>
       )}
+      <p class="renter-signpost">
+        <span>{t.publicShop.renterHint}</span>
+        <a href={appUrl()}>{t.publicShop.renterLink} &nearr;</a>
+      </p>
     </div>
 
     <figure class="app-window" data-shot="public-shop" role="img" aria-label={t.publicShop.shotAlt}>
@@ -319,6 +322,16 @@ function publicDayClass(d: number): string {
                 <path d="M3.75 9H14.25M14.25 9L9.75 4.5M14.25 9L9.75 13.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
               </svg>
             </a>
+          )}
+          {index === 1 && (
+            <div class="step-dm-links">
+              <a class="step-dm-link" href={facebookUrl} target="_blank" rel="noopener noreferrer">
+                {t.footer.facebook} &nearr;
+              </a>
+              <a class="step-dm-link" href={instagramUrl} target="_blank" rel="noopener noreferrer">
+                {t.footer.instagram} &nearr;
+              </a>
+            </div>
           )}
         </li>
       ))}

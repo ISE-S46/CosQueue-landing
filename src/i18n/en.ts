@@ -12,6 +12,7 @@ export const en = {
   hero: {
     headlineMain: "Your shop's own booking queue.",
     headlineAccent: "No commission, no middleman.",
+    subtitle: "Replace your rental spreadsheet, stop double bookings, and share open dates on mobile or desktop.",
     cta: "Try managing a queue",
     reassurance: "Play with the real app right away. No account needed. What you try is not sent anywhere.",
     statusLegend: {
@@ -31,6 +32,7 @@ export const en = {
     mockCard2Name: "Character Set B",
     mockCard2Range: "27 Nov - 30 Nov",
     mockMonthLabel: "November 2026",
+    mockCountHint: "Number below = queues",
   },
   problem: {
     heading: "One admin plus a Google Sheet. One slipped queue hurts the whole rental.",
@@ -44,7 +46,7 @@ export const en = {
   features: {
     heading: "What CosQueue handles for your shop",
     noDouble: {
-      title: "No double booking, enforced by the database",
+      title: "No double booking, overlapping dates blocked automatically",
       body: "When adding a queue for the same costume, overlapping shipping-to-return dates are rejected automatically. No more cross-checking rows by eye.",
       shotAlt: "Preview of the CosQueue admin queue dialog rejecting an overlapping booking range",
       mockSubtitle: "Manage queue for this costume",
@@ -79,6 +81,8 @@ export const en = {
     heading: "Customers check free dates themselves",
     body: "Your shop gets a public page where customers open any costume's availability calendar without creating an account. They see open vs. booked dates clearly, then tap straight into your page chat to book.",
     demoLink: "See an example",
+    renterHint: "Looking to rent a costume?",
+    renterLink: "Open CosQueue",
     shotAlt: "Preview of the CosQueue public costume availability dialog showing open vs booked dates and the Book with shop button",
     mockSubtitle: "Rental queue calendar (shipping day through return day)",
     mockUpcoming: "Upcoming queue",
@@ -102,7 +106,7 @@ export const en = {
       },
       {
         title: "Free during the invite-only launch",
-        body: "Early access is invite-only and free while we onboard our first shops closely.",
+        body: "Early access is invite-only and free while we onboard our first shops. If paid plans arrive later, we will give advance notice with no surprise charges.",
       },
     ],
   },
