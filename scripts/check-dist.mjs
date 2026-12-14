@@ -66,13 +66,17 @@ for (const page of pages) {
   const hrefs = extractAttrValues(html, "href");
   for (const href of hrefs) {
     if (href.startsWith("/_astro/")) continue;
+    assert.ok(
+      !/^\s*(javascript|data|vbscript):/i.test(href),
+      `${page.file} has unsafe href scheme: ${href}`
+    );
     if (href.startsWith("http://") || href.startsWith("https://") || href.startsWith("mailto:")) {
       assert.ok(
         allowedExternalHrefs.has(href),
         `${page.file} has unexpected external href: ${href}`
       );
       assert.ok(!href.includes("//tour"), `${page.file} has double slash in tour href: ${href}`);
-    } else if (page.kind === "landing") {
+    } else {
       assert.ok(
         allowedInternalHrefs.has(href),
         `${page.file} has unexpected internal href: ${href}`
@@ -107,4 +111,13 @@ for (const page of pages) {
   }
 }
 
-console.log(`check-dist: OK (${pages.length} bilingual pages verified)`);
+const headersPath = resolve(distDir, "_headers");
+assert.ok(existsSync(headersPath), "dist/_headers must exist");
+const headersText = readFileSync(headersPath, "utf8");
+assert.match(headersText, /Content-Security-Policy:/, "dist/_headers missing CSP");
+assert.doesNotMatch(headersText, /'unsafe-inline'|'unsafe-eval'/, "CSP must not allow unsafe-inline or unsafe-eval");
+assert.match(headersText, /X-Frame-Options:\s*DENY/, "dist/_headers missing X-Frame-Options: DENY");
+assert.match(headersText, /X-Content-Type-Options:\s*nosniff/, "dist/_headers missing X-Content-Type-Options: nosniff");
+assert.match(headersText, /Strict-Transport-Security:/, "dist/_headers missing HSTS");
+
+console.log(`check-dist: OK (${pages.length} bilingual pages + _headers verified)`);
