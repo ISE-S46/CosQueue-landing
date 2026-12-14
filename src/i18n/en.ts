@@ -40,7 +40,6 @@ export const en = {
       "Checking dates row by row makes double-bookings easy to miss",
       "Every \"is this free?\" DM waits on you to open the sheet",
     ],
-    closing: "CosQueue tracks from the day you ship until the costume is back in your hands.",
     sheetFileName: "rental_queue.xlsx",
     sheetColCostume: "Costume",
     sheetColUse: "Use day",
@@ -65,6 +64,7 @@ export const en = {
   },
   features: {
     heading: "What CosQueue handles for your shop",
+    lead: "CosQueue tracks from the day you ship until the costume is back in your hands.",
     noDouble: {
       title: "No double booking, overlapping dates blocked automatically",
       body: "When adding a queue for the same costume, overlapping shipping-to-return dates are rejected automatically. No more cross-checking rows by eye.",
