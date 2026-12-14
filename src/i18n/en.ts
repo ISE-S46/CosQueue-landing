@@ -74,7 +74,7 @@ export const en = {
       mockCloseShip: "12 Dec 2026",
       mockCloseReturn: "19 Dec 2026",
       mockWarnTitle: "Selected date is close to another booking",
-      mockWarnBody: "The queue slot falls within the buffer period set aside for cleaning and shipping (existing booking 3–11 Dec). Do you wish to proceed?",
+      mockWarnBody: "The queue slot falls within the buffer period set aside for cleaning and shipping (existing booking 3–10 Dec). Do you wish to proceed?",
       mockCancel: "Cancel",
       mockConfirm: "Confirm",
     },

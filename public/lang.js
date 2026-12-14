@@ -39,6 +39,7 @@
     const q1Start = new Date(year, month, thu1);
     const q1End = new Date(year, month, thu1 + 8);
 
+    const closePrevEnd = new Date(year, month, thu1 + 7);
     const closeStart = new Date(year, month, thu1 + 9);
     const closeEnd = new Date(year, month, thu1 + 16);
 
@@ -62,6 +63,7 @@
     const dayMs = (d) => new Date(d.getFullYear(), d.getMonth(), d.getDate()).getTime();
     const q1S = dayMs(q1Start);
     const q1E = dayMs(q1End);
+    const closePrevE = dayMs(closePrevEnd);
     const closeS = dayMs(closeStart);
     const closeE = dayMs(closeEnd);
     const q2S = dayMs(q2Start);
@@ -136,9 +138,9 @@
     document.querySelectorAll("[data-dyn-close-warn]").forEach((el) => {
       const l = el.dataset.dynCloseWarn;
       const span =
-        q1Start.getMonth() === q1End.getMonth()
-          ? `${q1Start.getDate()}–${q1End.getDate()} ${monthShort(l, q1Start)}`
-          : `${q1Start.getDate()} ${monthShort(l, q1Start)}–${q1End.getDate()} ${monthShort(l, q1End)}`;
+        q1Start.getMonth() === closePrevEnd.getMonth()
+          ? `${q1Start.getDate()}–${closePrevEnd.getDate()} ${monthShort(l, q1Start)}`
+          : `${q1Start.getDate()} ${monthShort(l, q1Start)}–${closePrevEnd.getDate()} ${monthShort(l, closePrevEnd)}`;
       el.textContent =
         l === "th"
           ? `คิวที่ต้องการจะลงอยู่ในช่วงวันเผื่อสำหรับทำความสะอาดและจัดส่ง (คิวเดิม ${span}) ยืนยันที่จะลงคิวต่อหรือไม่`
@@ -177,8 +179,8 @@
       }
       if (kind === "close") {
         if (t === q1S || t === closeS) return "app-cal-day app-cal-day--ship";
-        if ((t > q1S && t < q1E) || (t > closeS && t < closeE)) return "app-cal-day app-cal-day--booked";
-        if (t === q1E || t === closeE) return "app-cal-day app-cal-day--return";
+        if ((t > q1S && t < closePrevE) || (t > closeS && t < closeE)) return "app-cal-day app-cal-day--booked";
+        if (t === closePrevE || t === closeE) return "app-cal-day app-cal-day--return";
         return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
       }
       return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
