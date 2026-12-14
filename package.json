@@ -10,7 +10,7 @@
     "build": "astro build",
     "preview": "astro preview",
     "preview:worker": "wrangler dev",
-    "check:dist": "node scripts/check-dist.mjs",
+    "check:dist": "node --env-file-if-exists=.env scripts/check-dist.mjs",
     "verify": "astro check && astro build && npm run check:dist",
     "astro": "astro"
   },

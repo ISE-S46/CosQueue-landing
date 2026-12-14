@@ -7,9 +7,12 @@ const distDir = resolve("dist");
 const appOrigin = (process.env.PUBLIC_APP_URL || "https://app.cosqueue.com").replace(/\/+$/, "");
 const facebookUrl = process.env.PUBLIC_FACEBOOK_URL || "https://www.facebook.com/";
 const instagramUrl = process.env.PUBLIC_INSTAGRAM_URL || "https://www.instagram.com/";
-const rawSlug = process.env.PUBLIC_DEMO_SHOP_SLUG ?? "";
-const cleanSlug = rawSlug.trim().replace(/^\/+/, "");
-const demoShopUrl = cleanSlug ? `${appOrigin}/${encodeURIComponent(cleanSlug)}` : null;
+const rawSlug = (process.env.PUBLIC_DEMO_SHOP_SLUG ?? "").trim();
+const demoShopUrl = !rawSlug
+  ? null
+  : /^https?:\/\//i.test(rawSlug)
+    ? rawSlug.replace(/\/+$/, "")
+    : `${appOrigin}/${encodeURIComponent(rawSlug.replace(/^\/+/, ""))}`;
 const tourUrl = `${appOrigin}/tour`;
 
 const pages = [
