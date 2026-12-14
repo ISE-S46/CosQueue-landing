@@ -119,26 +119,55 @@ function publicDayClass(d: number): string {
   <div class="container problem-grid">
     <div class="problem-left" data-reveal>
       <h2 class="problem-title">{t.problem.heading}</h2>
+      <ul class="problem-pains">
+        {t.problem.pains.map((pain) => (
+          <li>
+            <svg width="16" height="16" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+              <path d="M4.5 4.5L11.5 11.5M11.5 4.5L4.5 11.5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+            </svg>
+            <span>{pain}</span>
+          </li>
+        ))}
+      </ul>
       <p class="problem-closing">{t.problem.closing}</p>
     </div>
 
     <div class="sheet-mock" data-reveal data-reveal-delay="1" aria-hidden="true">
+      <div class="sheet-chrome">
+        <span class="sheet-chrome-icon" aria-hidden="true">
+          <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+            <rect x="2" y="2" width="12" height="12" rx="2" fill="#16a34a" />
+            <path d="M5 6h6M5 9h6M8 6v6" stroke="#ffffff" stroke-width="1.2" />
+          </svg>
+        </span>
+        <span class="sheet-chrome-title">{t.problem.sheetFileName}</span>
+      </div>
+      <div class="sheet-cols">
+        <span></span>
+        <span>A</span>
+        <span>B</span>
+        <span>C</span>
+      </div>
       <div class="sheet-head">
+        <span class="sheet-rownum">1</span>
         <span>{t.problem.sheetColCostume}</span>
         <span>{t.problem.sheetColRange}</span>
         <span>{t.problem.sheetColNote}</span>
       </div>
       <div class="sheet-row sheet-row--danger">
+        <span class="sheet-rownum">2</span>
         <strong>{t.problem.sheetRow1Costume}</strong>
         <span>{t.problem.sheetRow1Range}</span>
         <span class="sheet-flag sheet-flag--danger">{t.problem.sheetRow1Tag}</span>
       </div>
       <div class="sheet-row sheet-row--danger">
+        <span class="sheet-rownum">3</span>
         <strong>{t.problem.sheetRow2Costume}</strong>
         <span>{t.problem.sheetRow2Range}</span>
         <span class="sheet-flag sheet-flag--danger">{t.problem.sheetRow2Tag}</span>
       </div>
       <div class="sheet-row sheet-row--warn">
+        <span class="sheet-rownum">4</span>
         <strong>{t.problem.sheetRow3Costume}</strong>
         <span>{t.problem.sheetRow3Range}</span>
         <span class="sheet-flag sheet-flag--warn">{t.problem.sheetRow3Tag}</span>

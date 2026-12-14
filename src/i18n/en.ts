@@ -34,8 +34,14 @@ export const en = {
     mockMonthLabel: "December 2026",
   },
   problem: {
-    heading: "One admin, one Google Sheet.",
+    heading: "Google Sheets wasn't built for costume queues",
+    pains: [
+      "Checking dates row by row makes double-bookings easy to miss",
+      "Every \"is this free?\" DM waits on you to open the sheet",
+      "No buffer warning when a return lands too close to the next ship day",
+    ],
     closing: "CosQueue replaces the sheet so every costume and date stays clear.",
+    sheetFileName: "rental_queue.xlsx",
     sheetColCostume: "Costume",
     sheetColRange: "Dates",
     sheetColNote: "What slips",
