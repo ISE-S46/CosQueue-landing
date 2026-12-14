@@ -190,7 +190,25 @@ function publicDayClass(d: number): string {
 <section class="band-features">
   <div class="container">
     <h2 class="section-heading">{t.features.heading}</h2>
-    <p class="features-lead">{t.features.lead}</p>
+    <div class="features-cycle-banner" data-reveal>
+      <p class="features-lead">{t.features.lead}</p>
+      <div class="cycle-track" aria-hidden="true">
+        <span class="cycle-node cycle-node--ship">
+          <span class="cycle-dot"></span>
+          {t.hero.statusLegend.shipping}
+        </span>
+        <span class="cycle-line"></span>
+        <span class="cycle-node cycle-node--booked">
+          <span class="cycle-dot"></span>
+          {t.hero.statusLegend.booked}
+        </span>
+        <span class="cycle-line"></span>
+        <span class="cycle-node cycle-node--return">
+          <span class="cycle-dot"></span>
+          {t.hero.statusLegend.returning}
+        </span>
+      </div>
+    </div>
 
     <div class="feature-list">
       <article class="feature-row">

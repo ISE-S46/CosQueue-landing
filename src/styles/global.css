@@ -1403,12 +1403,90 @@ p {
   max-width: 26ch;
 }
 
+.features-cycle-banner {
+  margin-top: 1.5rem;
+  padding: 1.25rem 1.5rem;
+  border-radius: 1rem;
+  background: var(--surface);
+  border: 1px solid #e0daf3;
+  box-shadow: inset 0 1px 0 #ffffff;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.15rem 2rem;
+}
+
 .features-lead {
-  margin-top: 0.9rem;
-  font-size: 1.08rem;
-  font-weight: 600;
-  color: var(--ink-muted);
-  max-width: 58ch;
+  margin: 0;
+  font-size: clamp(1.05rem, 1.4vw, 1.18rem);
+  font-weight: 700;
+  line-height: 1.45;
+  color: var(--ink);
+  max-width: 44ch;
+  text-wrap: balance;
+}
+
+.cycle-track {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.cycle-node {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.36rem 0.78rem;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.cycle-dot {
+  width: 0.48rem;
+  height: 0.48rem;
+  border-radius: 999px;
+  flex-shrink: 0;
+}
+
+.cycle-node--ship {
+  background: #fef3c7;
+  color: #92400e;
+  border: 1px solid #f59e0b66;
+}
+
+.cycle-node--ship .cycle-dot {
+  background: #f59e0b;
+}
+
+.cycle-node--booked {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #3b82f666;
+}
+
+.cycle-node--booked .cycle-dot {
+  background: #3b82f6;
+}
+
+.cycle-node--return {
+  background: #fce7f3;
+  color: #9d174d;
+  border: 1px solid #ec489966;
+}
+
+.cycle-node--return .cycle-dot {
+  background: #ec4899;
+}
+
+.cycle-line {
+  width: 1.35rem;
+  height: 2px;
+  border-radius: 999px;
+  background: #cbc4e6;
 }
 
 .feature-list {
