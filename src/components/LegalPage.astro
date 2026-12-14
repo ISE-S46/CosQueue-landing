@@ -1,0 +1,32 @@
+---
+import type { Copy } from "../i18n/th";
+import { LEGAL_EFFECTIVE_DATE, LEGAL_IS_DRAFT } from "../config/legal";
+
+interface Props {
+  title: string;
+  t: Copy;
+}
+
+const { title, t } = Astro.props;
+---
+
+<div class="container legal-shell">
+  <article class="legal-article">
+    {LEGAL_IS_DRAFT && (
+      <div class="legal-draft-banner" role="note">
+        {t.legal.draftNotice}
+      </div>
+    )}
+
+    <header class="legal-header">
+      <h1>{title}</h1>
+      <p class="legal-meta">
+        {t.legal.lastUpdated}: {LEGAL_EFFECTIVE_DATE} · {t.legal.versionLabel}: <code>{LEGAL_EFFECTIVE_DATE}</code>
+      </p>
+    </header>
+
+    <div class="legal-content">
+      <slot />
+    </div>
+  </article>
+</div>

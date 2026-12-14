@@ -146,6 +146,12 @@ p {
   color: var(--ink);
 }
 
+.brand-lockup {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+
 .brand-dot {
   color: var(--emerald);
 }
