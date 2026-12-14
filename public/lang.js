@@ -107,6 +107,18 @@
       el.textContent = fmtDate(el.dataset.dynCloseReturn, closeEnd);
     });
 
+    document.querySelectorAll("[data-dyn-close-warn]").forEach((el) => {
+      const l = el.dataset.dynCloseWarn;
+      const span =
+        q1Start.getMonth() === q1End.getMonth()
+          ? `${q1Start.getDate()}–${q1End.getDate()} ${monthShort(l, q1Start)}`
+          : `${q1Start.getDate()} ${monthShort(l, q1Start)}–${q1End.getDate()} ${monthShort(l, q1End)}`;
+      el.textContent =
+        l === "th"
+          ? `คิวที่ต้องการจะลงอยู่ในช่วงวันเผื่อสำหรับทำความสะอาดและจัดส่ง (คิวเดิม ${span}) ยืนยันที่จะลงคิวต่อหรือไม่`
+          : `The queue slot falls within the buffer period set aside for cleaning and shipping (existing booking ${span}). Do you wish to proceed?`;
+    });
+
     document.querySelectorAll("[data-dyn-selected-date]").forEach((el) => {
       const l = el.dataset.dynSelectedDate;
       el.textContent = `${q2Start.getDate()} ${monthLong(l, q2Start)} ${q2Start.getFullYear()}`;

@@ -268,7 +268,7 @@ function publicDayClass(d: number): string {
                   </svg>
                   <span>{t.features.tooClose.mockWarnTitle}</span>
                 </div>
-                <p class="app-confirm-body">{t.features.tooClose.mockWarnBody}</p>
+                <p class="app-confirm-body" data-dyn-close-warn={langCode}>{t.features.tooClose.mockWarnBody}</p>
                 <div class="app-confirm-actions">
                   <span class="app-confirm-btn app-confirm-btn--cancel">{t.features.tooClose.mockCancel}</span>
                   <span class="app-confirm-btn app-confirm-btn--confirm">{t.features.tooClose.mockConfirm}</span>
