@@ -20,7 +20,7 @@ Shop accounts are opened by invitation from the Provider only. Interested shops 
 - Users should be at least 18 years old or have parental/guardian consent.
 - One admin account per shop. You may not transfer or sell your account without our permission.
 - On your first sign-in, and whenever we publish a new version with material changes, you must accept these Terms and the Privacy Policy before using the Service. We record the timestamp and version you accepted.
-- ⚠️ Password setup and reset links sent by email expire after [24 hours] and are single-use. If a link expires, request a new one (reset links are sent only to verified email addresses).
+- Password setup and reset links sent by email expire after 24 hours and are single-use. If a link expires, request a new one (reset links are sent only to verified email addresses).
 
 ## 4. Shop Responsibilities (Shop Admins)
 
@@ -69,7 +69,7 @@ You must not use the Service to:
 
 ## 9. Limitation of Liability
 
-To the maximum extent permitted by applicable law, the Provider (including assistants and contractors) is not liable for indirect damages or loss of profit, revenue, customers, or data arising from the use of or inability to use the Service. Our aggregate liability to you will not exceed the amount you paid us in the 12 months preceding the event (for a free service, capped at [Amount, e.g., 1,000 THB]).
+To the maximum extent permitted by applicable law, the Provider (including assistants and contractors) is not liable for indirect damages or loss of profit, revenue, customers, or data arising from the use of or inability to use the Service. Our aggregate liability to you will not exceed the amount you paid us in the 12 months preceding the event (for a free service, capped at 1,000 THB).
 
 This limitation **does not apply** to damages caused by our willful misconduct or gross negligence, or any liability that cannot be limited or excluded by law.
 
@@ -77,13 +77,13 @@ You agree to indemnify us against third-party claims arising from content you up
 
 ## 10. Account Suspension and Termination
 
-- You may request account closure and data deletion at any time by emailing [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com) from your registered email address. We will verify your identity and complete deletion within [30] days of a verified request, including uploaded images.
-- We may suspend or terminate your account immediately if you breach these Terms, break the law, or pose a risk to the Service or others, and may discontinue the entire Service with at least [30] days' advance notice.
+- You may request account closure and data deletion at any time by emailing [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com) from your registered email address. We will verify your identity and complete deletion within 30 days of a verified request, including uploaded images.
+- We may suspend or terminate your account immediately if you breach these Terms, break the law, or pose a risk to the Service or others, and may discontinue the entire Service with at least 30 days' advance notice.
 - When an account is closed, we delete or anonymize data according to the Privacy Policy. Please export or note any information you need beforehand.
 
 ## 11. Changes to These Terms
 
-We may update these Terms. For material changes, we will notify you via your registered email or in-app notice at least [30] days before they take effect and require you to accept the new version on sign-in. If you do not accept, please close your account.
+We may update these Terms. For material changes, we will notify you via your registered email or in-app notice at least 30 days before they take effect and require you to accept the new version on sign-in. If you do not accept, please close your account.
 
 ## 12. Governing Law and Dispute Resolution
 
