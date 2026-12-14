@@ -7,24 +7,21 @@ interface Props {
 }
 
 const { t } = Astro.props;
-const dow = t.hero.mockTabCostumes === "ชุด"
+const isThai = t.hero.mockTabCostumes === "ชุด";
+const langCode = isThai ? "th" : "en";
+const dow = isThai
   ? ["อา.", "จ.", "อ.", "พ.", "พฤ.", "ศ.", "ส."]
   : ["Su", "Mo", "Tu", "We", "Th", "Fr", "Sa"];
 
-const novDays = Array.from({ length: 30 }, (_, i) => i + 1);
-const decOverflow = [1, 2, 3, 4, 5];
+const fallbackDays = Array.from({ length: 31 }, (_, i) => i + 1);
+const fallbackLead = [29, 30];
+const fallbackTrail = [1, 2];
 
 function heroDayClass(d: number): string {
-  if (d === 1 || d === 26) return "app-cal-day app-cal-day--ship";
-  if ((d >= 2 && d <= 4) || d === 27 || d === 28 || d === 29) return "app-cal-day app-cal-day--booked";
-  if (d === 5 || d === 30) return "app-cal-day app-cal-day--return";
+  if (d === 18) return "app-cal-day app-cal-day--ship";
+  if (d === 19 || d === 20) return "app-cal-day app-cal-day--booked";
+  if (d === 21) return "app-cal-day app-cal-day--return";
   return "app-cal-day";
-}
-
-function heroDayCount(d: number): string | null {
-  if ((d >= 1 && d <= 5) || d === 27 || d === 28 || d === 29) return "2";
-  if (d === 26 || d === 30) return "1";
-  return null;
 }
 
 function bufferDayClass(d: number): string {
@@ -37,7 +34,7 @@ function bufferDayClass(d: number): string {
 }
 
 function publicDayClass(d: number): string {
-  if (d >= 26 && d <= 29) return "app-cal-day app-cal-day--booked";
+  if (d >= 18 && d <= 21) return "app-cal-day app-cal-day--booked";
   return "app-cal-day";
 }
 ---
@@ -63,24 +60,24 @@ function publicDayClass(d: number): string {
 
     <figure class="app-window hero-calendar-card" data-shot="hero" role="img" aria-label={t.hero.shotAlt}>
       <div class="app-body" aria-hidden="true">
+        <div>
+          <div class="app-dialog-title">
+            <span>{t.hero.mockCard1Name}</span>
+            <span class="app-tag">S</span>
+          </div>
+          <div class="app-dialog-sub">{t.features.noDouble.mockSubtitle}</div>
+        </div>
         <div class="app-cal-box">
           <div class="app-cal-head">
             <span>&lsaquo;</span>
-            <span>{t.hero.mockMonthLabel}</span>
+            <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
             <span>&rsaquo;</span>
           </div>
-          <div class="app-cal-grid app-cal-grid--full">
+          <div class="app-cal-grid app-cal-grid--full" data-dyn-cal="hero" data-cal-lang={langCode}>
             {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-            {novDays.map((d) => {
-              const count = heroDayCount(d);
-              return (
-                <span class={heroDayClass(d)}>
-                  {d}
-                  {count && <span class="app-cal-count">{count}</span>}
-                </span>
-              );
-            })}
-            {decOverflow.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+            {fallbackLead.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+            {fallbackDays.map((d) => <span class={heroDayClass(d)}>{d}</span>)}
+            {fallbackTrail.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
           </div>
         </div>
         <div class="app-legend">
@@ -88,7 +85,10 @@ function publicDayClass(d: number): string {
           <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
           <span class="status-pill status-pill--chip status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
         </div>
-        <div class="app-cal-hint">{t.hero.mockCountHint}</div>
+        <div class="app-booking-row">
+          <span>{t.features.noDouble.mockExistingLabel}</span>
+          <strong data-dyn-range={langCode}>{t.features.noDouble.mockExistingRange}</strong>
+        </div>
       </div>
     </figure>
   </div>
@@ -138,21 +138,21 @@ function publicDayClass(d: number): string {
 
             <div class="app-booking-row">
               <span>{t.features.noDouble.mockExistingLabel}</span>
-              <strong>{t.features.noDouble.mockExistingRange}</strong>
+              <strong data-dyn-range={langCode}>{t.features.noDouble.mockExistingRange}</strong>
             </div>
 
             <div class="app-form-pair">
               <div class="app-field">
                 <span class="app-field-label">{t.features.noDouble.mockFormShip}</span>
-                <span class="app-field-input app-field-input--error">{t.features.noDouble.mockAttemptShip}</span>
+                <span class="app-field-input app-field-input--error" data-dyn-attempt-ship={langCode}>{t.features.noDouble.mockAttemptShip}</span>
               </div>
               <div class="app-field">
                 <span class="app-field-label">{t.features.noDouble.mockFormReturn}</span>
-                <span class="app-field-input app-field-input--error">{t.features.noDouble.mockAttemptReturn}</span>
+                <span class="app-field-input app-field-input--error" data-dyn-attempt-return={langCode}>{t.features.noDouble.mockAttemptReturn}</span>
               </div>
             </div>
 
-            <div class="app-alert-danger">{t.features.noDouble.mockErrorText}</div>
+            <div class="app-alert-danger" data-dyn-overlap-err={langCode}>{t.features.noDouble.mockErrorText}</div>
           </div>
         </figure>
       </article>
@@ -177,13 +177,14 @@ function publicDayClass(d: number): string {
             <div class="app-cal-box">
               <div class="app-cal-head">
                 <span>&lsaquo;</span>
-                <span>{t.hero.mockMonthLabel}</span>
+                <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
                 <span>&rsaquo;</span>
               </div>
-              <div class="app-cal-grid">
+              <div class="app-cal-grid" data-dyn-cal="buffer" data-cal-lang={langCode}>
                 {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-                {novDays.map((d) => <span class={bufferDayClass(d)}>{d}</span>)}
-                {decOverflow.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+                {fallbackLead.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+                {fallbackDays.map((d) => <span class={bufferDayClass(d)}>{d}</span>)}
+                {fallbackTrail.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
               </div>
               <div class="app-legend">
                 <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
@@ -208,7 +209,7 @@ function publicDayClass(d: number): string {
           <div class="app-body" aria-hidden="true">
             <div class="app-day-panel">
               <div class="app-day-head">
-                <span>{t.features.shipReturn.mockSelectedDate}</span>
+                <span data-dyn-selected-date={langCode}>{t.features.shipReturn.mockSelectedDate}</span>
                 <span class="app-count-badge">{t.features.shipReturn.mockQueueCount}</span>
               </div>
               <div class="app-booking-row">
@@ -260,13 +261,14 @@ function publicDayClass(d: number): string {
         <div class="app-cal-box">
           <div class="app-cal-head">
             <span>&lsaquo;</span>
-            <span>{t.hero.mockMonthLabel}</span>
+            <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
             <span>&rsaquo;</span>
           </div>
-          <div class="app-cal-grid">
+          <div class="app-cal-grid" data-dyn-cal="public" data-cal-lang={langCode}>
             {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-            {novDays.map((d) => <span class={publicDayClass(d)}>{d}</span>)}
-            {decOverflow.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+            {fallbackLead.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+            {fallbackDays.map((d) => <span class={publicDayClass(d)}>{d}</span>)}
+            {fallbackTrail.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
           </div>
         </div>
 
@@ -277,7 +279,7 @@ function publicDayClass(d: number): string {
 
         <div class="app-booking-row">
           <span>{t.publicShop.mockUpcoming}</span>
-          <strong>{t.publicShop.mockUpcomingRange}</strong>
+          <strong data-dyn-range={langCode}>{t.publicShop.mockUpcomingRange}</strong>
         </div>
 
         <div class="app-messenger-btn">

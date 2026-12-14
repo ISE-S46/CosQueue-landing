@@ -372,6 +372,11 @@ p {
 }
 
 .hero-title-accent {
+  font-size: clamp(1.35rem, 2.4vw, 1.95rem);
+  font-weight: 700;
+  line-height: 1.25;
+  margin-top: 0.25rem;
+  letter-spacing: -0.02em;
   color: var(--brand-bright);
 }
 
