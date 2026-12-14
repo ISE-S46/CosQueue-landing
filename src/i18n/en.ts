@@ -74,7 +74,7 @@ export const en = {
     },
     shipReturn: {
       title: "Shipping and return days visible at a glance",
-      body: "Switch to the shop Calendar tab to see every costume's monthly schedule with daily queue counts, tap any day for its full packing list, and enable the optional daily shipping email.",
+      body: "See every costume's schedule in one month, tap any day for its ship/return list, plus an optional daily shipping email.",
       shotAlt: "Preview of the CosQueue shop shipping calendar showing daily queue counts, shipping, booked, and return highlights, and the selected-day queue list",
       mockSearchPlaceholder: "Search costume, customer, or note...",
       mockTodayBtn: "Today",

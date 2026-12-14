@@ -242,36 +242,25 @@ function publicDayClass(d: number): string {
         <figure class="app-window app-window--on-light" data-shot="ship-return" role="img" aria-label={t.features.shipReturn.shotAlt}>
           <div class="app-body" aria-hidden="true">
             <div class="app-shopcal-layout">
-              <div class="app-shopcal-left">
-                <div class="app-search-bar">
-                  <span class="app-search-input">{t.features.shipReturn.mockSearchPlaceholder}</span>
-                  <span class="app-today-btn">{t.features.shipReturn.mockTodayBtn}</span>
+              <div class="app-cal-box">
+                <div class="app-cal-head">
+                  <span>&lsaquo;</span>
+                  <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
+                  <span>&rsaquo;</span>
                 </div>
-                <div class="app-cal-box">
-                  <div class="app-cal-head">
-                    <span>&lsaquo;</span>
-                    <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
-                    <span>&rsaquo;</span>
-                  </div>
-                  <div class="app-cal-grid" data-dyn-cal="shop" data-cal-lang={langCode}>
-                    {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
-                    {fallbackLead.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
-                    {fallbackDays.map((d) => {
-                      const count = shopCalCount(d);
-                      return (
-                        <span class={shopCalDayClass(d)}>
-                          {d}
-                          {count && <span class="app-cal-count">{count}</span>}
-                        </span>
-                      );
-                    })}
-                    {fallbackTrail.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
-                  </div>
-                </div>
-                <div class="app-legend">
-                  <span class="status-pill status-pill--chip status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
-                  <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
-                  <span class="status-pill status-pill--chip status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
+                <div class="app-cal-grid" data-dyn-cal="shop" data-cal-lang={langCode}>
+                  {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
+                  {fallbackLead.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+                  {fallbackDays.map((d) => {
+                    const count = shopCalCount(d);
+                    return (
+                      <span class={shopCalDayClass(d)}>
+                        {d}
+                        {count && <span class="app-cal-count">{count}</span>}
+                      </span>
+                    );
+                  })}
+                  {fallbackTrail.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
                 </div>
               </div>
 
@@ -282,12 +271,11 @@ function publicDayClass(d: number): string {
                 </div>
                 <div class="app-day-item">
                   <div class="app-day-item-top">
-                    <span><strong>{t.hero.mockCard1Name}</strong> <span class="app-tag">S</span></span>
+                    <span class="app-day-item-name"><strong>{t.hero.mockCard1Name}</strong> <span class="app-tag">S</span></span>
                     <span class="status-pill status-pill--ship status-pill--bordered"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
                   </div>
                   <div class="app-day-range-box" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
                 </div>
-                <div class="app-dialog-sub">{t.features.shipReturn.mockDigestNote}</div>
               </div>
             </div>
           </div>
