@@ -230,21 +230,27 @@
     const io = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
           const el = entry.target;
-          el.classList.add("is-visible");
-          if (el.getAttribute("data-shot") === "no-double") {
-            const alert = el.querySelector(".app-alert-danger--real");
-            if (alert) {
-              alert.classList.remove("is-shaking");
-              void alert.offsetWidth;
-              alert.classList.add("is-shaking");
+          const isNoDouble = el.getAttribute("data-shot") === "no-double";
+          if (entry.isIntersecting) {
+            el.classList.add("is-visible");
+            if (isNoDouble) {
+              const alert = el.querySelector(".app-alert-danger--real");
+              if (alert) {
+                alert.classList.remove("is-shaking");
+                void alert.offsetWidth;
+                alert.classList.add("is-shaking");
+              }
+            }
+          } else {
+            el.classList.remove("is-visible");
+            if (isNoDouble) {
+              el.querySelector(".app-alert-danger--real")?.classList.remove("is-shaking");
             }
           }
-          io.unobserve(el);
         }
       },
-      { threshold: 0.14, rootMargin: "0px 0px -32px 0px" }
+      { threshold: 0.08, rootMargin: "0px 0px -20px 0px" }
     );
 
     targets.forEach((el) => io.observe(el));
