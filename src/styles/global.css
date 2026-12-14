@@ -578,27 +578,94 @@ p {
   font-size: 0.74rem;
   font-weight: 600;
   cursor: pointer;
-  transition: border-color 150ms ease, background-color 150ms ease, opacity 150ms ease;
+  transition: border-color 150ms ease, background-color 150ms ease, color 150ms ease;
 }
 
 .status-pill--filter:hover {
   border-color: rgba(255, 255, 255, 0.35);
 }
 
-.status-pill--filter[aria-pressed="true"] {
-  border-color: currentColor;
-  background: rgba(255, 255, 255, 0.1);
+.status-pill--filter.status-pill--booked[aria-pressed="true"] {
+  border-color: var(--st-booked-dot);
+  background: var(--st-booked-bg);
+  color: var(--st-booked-fg);
 }
 
-.app-cal-grid[data-active-filter] .app-cal-day {
-  opacity: 0.28;
-  transition: opacity 160ms ease;
+.status-pill--filter.status-pill--ship[aria-pressed="true"] {
+  border-color: var(--st-ship-dot);
+  background: var(--st-ship-bg);
+  color: var(--st-ship-fg);
 }
 
-.app-cal-grid[data-active-filter="booked"] .app-cal-day--booked,
-.app-cal-grid[data-active-filter="ship"] .app-cal-day--ship,
-.app-cal-grid[data-active-filter="return"] .app-cal-day--return {
-  opacity: 1;
+.status-pill--filter.status-pill--return[aria-pressed="true"] {
+  border-color: var(--st-return-dot);
+  background: var(--st-return-bg);
+  color: var(--st-return-fg);
+}
+
+/* Match real CosQueue calendar filter: non-matching status cells revert to plain days */
+.app-cal-grid[data-active-filter="booked"] .app-cal-day--ship,
+.app-cal-grid[data-active-filter="booked"] .app-cal-day--return,
+.app-cal-grid[data-active-filter="ship"] .app-cal-day--booked,
+.app-cal-grid[data-active-filter="ship"] .app-cal-day--return,
+.app-cal-grid[data-active-filter="return"] .app-cal-day--booked,
+.app-cal-grid[data-active-filter="return"] .app-cal-day--ship {
+  background: transparent;
+  color: var(--app-fg);
+}
+
+.app-cal-day--selected-ship {
+  box-shadow: inset 0 0 0 1.5px var(--st-ship-dot);
+}
+
+.status-pill--bordered {
+  border-color: rgba(245, 158, 11, 0.45);
+}
+
+.app-shopcal-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+  gap: 0.9rem;
+  align-items: start;
+}
+
+.app-shopcal-left {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.app-day-head--split {
+  justify-content: space-between;
+}
+
+.app-count-badge--neutral {
+  background: var(--app-panel);
+  border: 1px solid var(--app-border);
+  color: var(--app-fg);
+}
+
+.app-day-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.app-day-item-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.app-day-range-box {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.45rem;
+  background: var(--app-bg);
+  border: 1px solid var(--app-border);
+  color: #ffffff;
+  font-weight: 700;
+  font-size: 0.78rem;
 }
 
 .app-public-legend {
@@ -1000,51 +1067,66 @@ p {
   color: var(--ink);
 }
 
-.pain-columns {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1.15rem;
-}
-
-.pain-card {
-  padding: 1.35rem;
+.sheet-mock {
   border-radius: var(--radius-md);
   background: var(--bg);
   border: 1px solid var(--border);
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
+  box-shadow: 0 14px 32px -16px rgba(26, 24, 48, 0.14);
+  overflow: hidden;
+  font-size: 0.9rem;
 }
 
-.pain-icon {
-  display: inline-flex;
+.sheet-head,
+.sheet-row {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.95fr) minmax(0, 0.95fr);
+  gap: 0.75rem;
   align-items: center;
-  justify-content: center;
-  width: 2.35rem;
-  height: 2.35rem;
-  border-radius: var(--radius-sm);
-  margin-bottom: 0.2rem;
+  padding: 0.85rem 1.1rem;
 }
 
-.pain-icon--danger {
+.sheet-head {
+  background: #ece9f7;
+  border-bottom: 1px solid var(--border);
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--ink-muted);
+}
+
+.sheet-row {
+  border-bottom: 1px solid var(--border);
+  color: var(--ink);
+}
+
+.sheet-row:last-child {
+  border-bottom: 0;
+}
+
+.sheet-row--danger {
+  background: #fff7f7;
+}
+
+.sheet-row--warn {
+  background: #fffbeb;
+}
+
+.sheet-flag {
+  justify-self: end;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.sheet-flag--danger {
   background: #fee2e2;
   color: #b91c1c;
 }
 
-.pain-icon--warn {
+.sheet-flag--warn {
   background: #fef3c7;
-  color: #b45309;
-}
-
-.pain-card strong {
-  font-size: 1.04rem;
-  font-weight: 800;
-  color: var(--ink);
-}
-
-.pain-card span {
-  font-size: 0.94rem;
-  color: var(--ink-muted);
+  color: #92400e;
 }
 
 .problem-closing {
@@ -1496,7 +1578,7 @@ p {
   }
 
   .ownership-list,
-  .pain-columns {
+  .app-shopcal-layout {
     grid-template-columns: minmax(0, 1fr);
   }
 

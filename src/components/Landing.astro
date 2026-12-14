@@ -21,7 +21,21 @@ function heroDayClass(d: number): string {
   if (d === 3 || d === 17) return "app-cal-day app-cal-day--ship";
   if ((d >= 4 && d <= 10) || (d >= 18 && d <= 24)) return "app-cal-day app-cal-day--booked";
   if (d === 11 || d === 25) return "app-cal-day app-cal-day--return";
+  if (d === 14) return "app-cal-day app-cal-day--today";
   return "app-cal-day";
+}
+
+function shopCalDayClass(d: number): string {
+  if (d === 3) return "app-cal-day app-cal-day--ship";
+  if (d === 17) return "app-cal-day app-cal-day--ship app-cal-day--selected-ship";
+  if ((d >= 4 && d <= 10) || (d >= 18 && d <= 24)) return "app-cal-day app-cal-day--booked";
+  if (d === 11 || d === 25) return "app-cal-day app-cal-day--return";
+  return "app-cal-day";
+}
+
+function shopCalCount(d: number): string | null {
+  if ((d >= 3 && d <= 11) || (d >= 17 && d <= 25)) return "1";
+  return null;
 }
 
 function bufferDayClass(d: number): string {
@@ -108,26 +122,27 @@ function publicDayClass(d: number): string {
       <h2 class="problem-title">{t.problem.heading}</h2>
       <p class="problem-closing">{t.problem.closing}</p>
     </div>
-    <div class="pain-columns">
-      <div class="pain-card">
-        <span class="pain-icon pain-icon--danger" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="2" />
-            <path d="M8 2v4M16 2v4M3 10h18M9.5 14.5l5 5M14.5 14.5l-5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
-          </svg>
-        </span>
-        <strong>{t.problem.pain1Title}</strong>
-        <span>{t.problem.pain1Body}</span>
+
+    <div class="sheet-mock" aria-hidden="true">
+      <div class="sheet-head">
+        <span>{t.problem.sheetColCostume}</span>
+        <span>{t.problem.sheetColRange}</span>
+        <span>{t.problem.sheetColNote}</span>
       </div>
-      <div class="pain-card">
-        <span class="pain-icon pain-icon--warn" aria-hidden="true">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="2" />
-            <path d="M12 7v5l3 2" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
-          </svg>
-        </span>
-        <strong>{t.problem.pain2Title}</strong>
-        <span>{t.problem.pain2Body}</span>
+      <div class="sheet-row sheet-row--danger">
+        <strong>{t.problem.sheetRow1Costume}</strong>
+        <span>{t.problem.sheetRow1Range}</span>
+        <span class="sheet-flag sheet-flag--danger">{t.problem.sheetRow1Tag}</span>
+      </div>
+      <div class="sheet-row sheet-row--danger">
+        <strong>{t.problem.sheetRow2Costume}</strong>
+        <span>{t.problem.sheetRow2Range}</span>
+        <span class="sheet-flag sheet-flag--danger">{t.problem.sheetRow2Tag}</span>
+      </div>
+      <div class="sheet-row sheet-row--warn">
+        <strong>{t.problem.sheetRow3Costume}</strong>
+        <span>{t.problem.sheetRow3Range}</span>
+        <span class="sheet-flag sheet-flag--warn">{t.problem.sheetRow3Tag}</span>
       </div>
     </div>
   </div>
@@ -219,27 +234,61 @@ function publicDayClass(d: number): string {
         </figure>
       </article>
 
-      <article class="feature-row">
+      <article class="feature-row feature-row--wide">
         <div class="feature-copy">
           <h3>{t.features.shipReturn.title}</h3>
           <p>{t.features.shipReturn.body}</p>
         </div>
         <figure class="app-window app-window--on-light" data-shot="ship-return" role="img" aria-label={t.features.shipReturn.shotAlt}>
           <div class="app-body" aria-hidden="true">
-            <div class="app-day-panel">
-              <div class="app-day-head">
-                <span data-dyn-selected-date={langCode}>{t.features.shipReturn.mockSelectedDate}</span>
-                <span class="app-count-badge">{t.features.shipReturn.mockQueueCount}</span>
+            <div class="app-shopcal-layout">
+              <div class="app-shopcal-left">
+                <div class="app-search-bar">
+                  <span class="app-search-input">{t.features.shipReturn.mockSearchPlaceholder}</span>
+                  <span class="app-today-btn">{t.features.shipReturn.mockTodayBtn}</span>
+                </div>
+                <div class="app-cal-box">
+                  <div class="app-cal-head">
+                    <span>&lsaquo;</span>
+                    <span data-dyn-month={langCode}>{t.hero.mockMonthLabel}</span>
+                    <span>&rsaquo;</span>
+                  </div>
+                  <div class="app-cal-grid" data-dyn-cal="shop" data-cal-lang={langCode}>
+                    {dow.map((d) => <span class="app-cal-dow">{d}</span>)}
+                    {fallbackLead.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+                    {fallbackDays.map((d) => {
+                      const count = shopCalCount(d);
+                      return (
+                        <span class={shopCalDayClass(d)}>
+                          {d}
+                          {count && <span class="app-cal-count">{count}</span>}
+                        </span>
+                      );
+                    })}
+                    {fallbackTrail.map((d) => <span class="app-cal-day app-cal-day--muted">{d}</span>)}
+                  </div>
+                </div>
+                <div class="app-legend">
+                  <span class="status-pill status-pill--chip status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
+                  <span class="status-pill status-pill--chip status-pill--ship"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+                  <span class="status-pill status-pill--chip status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
+                </div>
               </div>
-              <div class="app-booking-row">
-                <span><strong>{t.hero.mockCard1Name}</strong> <span class="app-tag">S</span></span>
-                <span class="status-pill status-pill--return"><span class="status-dot"></span>{t.hero.statusLegend.returning}</span>
+
+              <div class="app-day-panel">
+                <div class="app-day-head app-day-head--split">
+                  <span data-dyn-selected-date={langCode}>{t.features.shipReturn.mockSelectedDate}</span>
+                  <span class="app-count-badge app-count-badge--neutral">{t.features.shipReturn.mockQueueCount}</span>
+                </div>
+                <div class="app-day-item">
+                  <div class="app-day-item-top">
+                    <span><strong>{t.hero.mockCard1Name}</strong> <span class="app-tag">S</span></span>
+                    <span class="status-pill status-pill--ship status-pill--bordered"><span class="status-dot"></span>{t.hero.statusLegend.shipping}</span>
+                  </div>
+                  <div class="app-day-range-box" data-dyn-q2={langCode}>{t.hero.mockCard2Range}</div>
+                </div>
+                <div class="app-dialog-sub">{t.features.shipReturn.mockDigestNote}</div>
               </div>
-              <div class="app-booking-row">
-                <span><strong>{t.hero.mockCard2Name}</strong> <span class="app-tag">XS</span></span>
-                <span class="status-pill status-pill--booked"><span class="status-dot"></span>{t.hero.statusLegend.booked}</span>
-              </div>
-              <div class="app-dialog-sub">{t.features.shipReturn.mockDigestNote}</div>
             </div>
           </div>
         </figure>

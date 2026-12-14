@@ -109,13 +109,21 @@
 
     document.querySelectorAll("[data-dyn-selected-date]").forEach((el) => {
       const l = el.dataset.dynSelectedDate;
-      el.textContent = `${q2End.getDate()} ${monthLong(l, q2End)} ${q2End.getFullYear()}`;
+      el.textContent = `${q2Start.getDate()} ${monthLong(l, q2Start)} ${q2Start.getFullYear()}`;
     });
 
     function dayClass(kind, cellDate, inCurrentMonth) {
       const t = dayMs(cellDate);
       if (kind === "hero") {
         if (t === q1S || t === q2S) return "app-cal-day app-cal-day--ship";
+        if (t === q1E || t === q2E) return "app-cal-day app-cal-day--return";
+        if ((t > q1S && t < q1E) || (t > q2S && t < q2E)) return "app-cal-day app-cal-day--booked";
+        if (inCurrentMonth && cellDate.getDate() === todayDate) return "app-cal-day app-cal-day--today";
+        return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
+      }
+      if (kind === "shop") {
+        if (t === q2S) return "app-cal-day app-cal-day--ship app-cal-day--selected-ship";
+        if (t === q1S) return "app-cal-day app-cal-day--ship";
         if (t === q1E || t === q2E) return "app-cal-day app-cal-day--return";
         if ((t > q1S && t < q1E) || (t > q2S && t < q2E)) return "app-cal-day app-cal-day--booked";
         return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
@@ -161,10 +169,20 @@
         const dayNum = i - firstDow + 1;
         const cellDate = new Date(year, month, dayNum);
         const inCurrentMonth = dayNum >= 1 && dayNum <= daysInMonth;
-        s.className = dayClass(kind, cellDate, inCurrentMonth);
-        s.textContent = String(
+        const cls = dayClass(kind, cellDate, inCurrentMonth);
+        s.className = cls;
+        const labelText = String(
           dayNum < 1 ? prevMonthDays + dayNum : dayNum > daysInMonth ? dayNum - daysInMonth : dayNum
         );
+        if (kind === "shop" && (cls.includes("--ship") || cls.includes("--booked") || cls.includes("--return"))) {
+          s.append(document.createTextNode(labelText));
+          const c = document.createElement("span");
+          c.className = "app-cal-count";
+          c.textContent = "1";
+          s.appendChild(c);
+        } else {
+          s.textContent = labelText;
+        }
         frag.appendChild(s);
       }
 
