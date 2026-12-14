@@ -76,7 +76,7 @@
 
 html {
   font-family: var(--font-sans);
-  background: var(--bg);
+  background: #161428;
   color: var(--ink);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
@@ -93,6 +93,7 @@ body {
 
 main {
   flex: 1;
+  background: var(--bg);
 }
 
 html[data-lang="th"] [data-lang-view="en"],
@@ -158,10 +159,10 @@ p {
   position: sticky;
   top: 0;
   z-index: 40;
-  background: rgba(19, 17, 35, 0.62);
-  -webkit-backdrop-filter: blur(22px) saturate(180%);
-  backdrop-filter: blur(22px) saturate(180%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+  background: rgba(19, 17, 35, 0.78);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
   box-shadow:
     inset 0 -1px 0 rgba(255, 255, 255, 0.05),
     0 10px 30px -16px rgba(0, 0, 0, 0.55);
@@ -454,27 +455,18 @@ p {
    ========================================================================== */
 .app-window {
   margin: 0;
-  border-radius: 1.15rem;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  background: rgba(22, 22, 32, 0.72);
-  -webkit-backdrop-filter: blur(24px) saturate(180%);
-  backdrop-filter: blur(24px) saturate(180%);
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--app-border);
+  background: var(--app-bg);
   color: var(--app-fg);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.18),
-    inset 0 -1px 0 rgba(255, 255, 255, 0.04),
-    var(--shadow-stage);
+  box-shadow: var(--shadow-stage);
   overflow: hidden;
   font-size: 0.8125rem;
   line-height: 1.45;
 }
 
 .app-window--on-light {
-  background: rgba(24, 24, 30, 0.94);
-  border-color: rgba(255, 255, 255, 0.1);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.14),
-    var(--shadow-card);
+  box-shadow: var(--shadow-card);
 }
 
 .app-topbar {
@@ -1042,14 +1034,10 @@ p {
   width: 100%;
   max-width: 24rem;
   padding: 1.25rem 1.3rem 1.15rem;
-  border-radius: 1rem;
-  background: rgba(34, 35, 45, 0.78);
-  -webkit-backdrop-filter: blur(22px) saturate(185%);
-  backdrop-filter: blur(22px) saturate(185%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.22),
-    0 24px 52px rgba(0, 0, 0, 0.62);
+  border-radius: 0.85rem;
+  background: #23242b;
+  border: 1px solid #353742;
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.58);
   display: flex;
   flex-direction: column;
   gap: 0.65rem;
@@ -2138,14 +2126,10 @@ html.js-reveal [data-reveal].is-visible {
   justify-content: space-between;
   gap: 0.6rem;
   padding: 0.55rem 0.75rem;
-  border-radius: 0.75rem;
-  background: rgba(24, 24, 34, 0.76);
-  -webkit-backdrop-filter: blur(18px) saturate(180%);
-  backdrop-filter: blur(18px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.16);
-  box-shadow:
-    inset 0 1px 0 rgba(255, 255, 255, 0.2),
-    0 12px 28px rgba(0, 0, 0, 0.45);
+  border-radius: 0.65rem;
+  background: rgba(24, 24, 29, 0.94);
+  border: 1px solid #353742;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.45);
   opacity: 0;
   transform: translateY(8px);
   pointer-events: none;
