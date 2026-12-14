@@ -671,7 +671,8 @@ p {
 }
 
 .app-day-range-box {
-  padding: 0.6rem 0.75rem;
+  position: relative;
+  padding: 0.6rem 0.75rem 0.6rem 1.2rem;
   border-radius: 0.45rem;
   background: var(--app-bg);
   border: 1px solid var(--app-border);
@@ -679,6 +680,28 @@ p {
   font-weight: 700;
   font-size: 0.78rem;
   white-space: nowrap;
+}
+
+.app-day-range-box::before {
+  content: "";
+  position: absolute;
+  left: 0.5rem;
+  top: 0.38rem;
+  bottom: 0.38rem;
+  width: 3.5px;
+  border-radius: 999px;
+}
+
+.app-day-range-box--ship::before {
+  background: var(--st-ship-dot);
+}
+
+.app-day-range-box--booked::before {
+  background: var(--st-booked-dot);
+}
+
+.app-day-range-box--return::before {
+  background: var(--st-return-dot);
 }
 
 .app-public-legend {

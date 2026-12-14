@@ -281,7 +281,7 @@
     top.append(nameWrap, pill);
 
     const range = document.createElement("div");
-    range.className = "app-day-range-box";
+    range.className = `app-day-range-box app-day-range-box--${statusKey}`;
     range.textContent = rangeText;
 
     item.append(top, range);
