@@ -45,7 +45,7 @@ We do not sell personal data and do not use it for third-party advertising. We d
 
 ## 5. Who We Share Data With
 
-We use third-party infrastructure providers to operate the Service: Cloudflare (web app and site hosting, image storage and delivery, DNS, forwarding email for [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com), and cookieless landing page analytics), Render (backend API server), Resend (transactional email delivery, including daily shipping summaries containing customer names and booking labels), and Neon (managed database). These providers process data on our instructions and must protect it. We may disclose data to government authorities when required by law.
+We use third-party infrastructure providers to operate the Service: Cloudflare (web app and site hosting, image storage and delivery, DNS, forwarding email for [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com), and cookieless web analytics for the app and landing page), Render (backend API server), Resend (transactional email delivery, including daily shipping summaries containing customer names and booking labels), and Neon (managed database). These providers process data on our instructions and must protect it. We may disclose data to government authorities when required by law.
 
 ## 6. Cross-Border Data Transfers
 
@@ -66,7 +66,7 @@ We may retain data longer where required by law or to resolve disputes.
 ## 8. Cookies and Browser Storage
 
 <!-- changed from Notion: F9 — add cosq:pendingEmail localStorage key (1-hour TTL during email change) -->
-The app uses essential authentication cookies (session cookie and short-lived session cache cookie) and stores preferences in your browser: language, color theme, shipping-alert read state, dismissed hints, and a temporary pending email address during email change (`cosq:pendingEmail`, 1-hour TTL). These values are not sent to third parties and are not used for tracking or advertising. The app currently uses no analytics. The landing page uses Cloudflare Web Analytics, which Cloudflare states is cookieless. If we add analytics or advertising tools in the future, we will notify you and obtain consent first.
+The app uses essential authentication cookies (session cookie and short-lived session cache cookie) and stores preferences in your browser: language, color theme, shipping-alert read state, dismissed hints, and a temporary pending email address during email change (`cosq:pendingEmail`, 1-hour TTL). These values are not sent to third parties and are not used for tracking or advertising. Both the web app and the landing page use Cloudflare Web Analytics, which Cloudflare states is cookieless. If we add cookie-based analytics or advertising tools in the future, we will notify you and obtain consent first.
 
 ## 9. Your Rights
 
