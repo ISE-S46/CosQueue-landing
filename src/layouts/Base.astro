@@ -8,9 +8,14 @@ import Footer from "../components/Footer.astro";
 interface Props {
   titleTh: string;
   titleEn: string;
+  descriptionTh?: string;
 }
 
-const { titleTh, titleEn } = Astro.props;
+const { titleTh, titleEn, descriptionTh = th.hero.subtitle } = Astro.props;
+const siteOrigin = (Astro.site?.toString() || "https://cosqueue.com").replace(/\/+$/, "");
+const rawPath = Astro.url.pathname.replace(/\/index\.html$/i, "").replace(/\.html$/i, "").replace(/\/+$/, "");
+const ogUrl = rawPath ? `${siteOrigin}${rawPath}` : siteOrigin;
+const ogImageUrl = `${siteOrigin}/og-banner.png`;
 ---
 
 <!doctype html>
@@ -18,10 +23,25 @@ const { titleTh, titleEn } = Astro.props;
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titleTh}</title>
+    <meta name="description" content={descriptionTh} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
     <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-    <title>{titleTh}</title>
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={ogUrl} />
+    <meta property="og:site_name" content="CosQueue" />
+    <meta property="og:locale" content="th_TH" />
+    <meta property="og:locale:alternate" content="en_US" />
+    <meta property="og:title" content={titleTh} />
+    <meta property="og:description" content={descriptionTh} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={titleTh} />
+    <meta name="twitter:description" content={descriptionTh} />
+    <meta name="twitter:image" content={ogImageUrl} />
   </head>
   <body>
     <a class="skip-link" href="#main-content">
