@@ -100,7 +100,7 @@ for (const page of pages) {
   }
 
   if (page.kind === "legal") {
-    assert.ok(html.includes("legal-draft-banner"), `${page.file} must render draft notice`);
+    assert.ok(!html.includes("legal-draft-banner"), `${page.file} must not render draft notice`);
     assert.ok(!html.includes("คำขอสมัคร"), `${page.file} still contains stale คำขอสมัคร`);
     assert.ok(!html.includes("แบบฟอร์ม"), `${page.file} still contains stale แบบฟอร์ม`);
     assert.ok(!html.includes("หมายเหตุสำหรับเจ้าของ"), `${page.file} still contains owner note`);
