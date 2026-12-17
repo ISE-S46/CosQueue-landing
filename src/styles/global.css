@@ -679,11 +679,21 @@ p {
   border-color: rgba(236, 72, 153, 0.5);
 }
 
+[data-shot="ship-return"] .app-body {
+  container-type: inline-size;
+}
+
 .app-shopcal-layout {
   display: grid;
   grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
   gap: 0.9rem;
   align-items: start;
+}
+
+@container (max-width: 34rem) {
+  .app-shopcal-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .app-day-item-name {
@@ -711,9 +721,10 @@ p {
 
 .app-day-item-top {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 0.5rem;
+  gap: 0.4rem 0.5rem;
 }
 
 .app-day-range-box {
@@ -725,7 +736,9 @@ p {
   color: #ffffff;
   font-weight: 700;
   font-size: 0.78rem;
-  white-space: nowrap;
+  line-height: 1.4;
+  white-space: normal;
+  overflow-wrap: break-word;
 }
 
 .app-day-range-box::before {
@@ -1200,6 +1213,7 @@ p {
 }
 
 .app-day-panel {
+  min-width: 0;
   border-radius: 0.65rem;
   background: var(--app-card);
   border: 1px solid var(--app-border);
@@ -1211,8 +1225,9 @@ p {
 
 .app-day-head {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
-  gap: 0.55rem;
+  gap: 0.4rem 0.55rem;
   font-weight: 700;
   color: #ffffff;
 }
@@ -1224,6 +1239,8 @@ p {
   color: var(--brand-bright);
   font-size: 0.72rem;
   font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
 }
 
 .app-messenger-btn {
@@ -1412,7 +1429,7 @@ p {
 }
 
 .section-heading {
-  font-size: clamp(1.9rem, 3.5vw, 2.75rem);
+  font-size: clamp(1.55rem, 3.5vw, 2.75rem);
   font-weight: 800;
   color: var(--ink);
   max-width: 26ch;

@@ -104,10 +104,10 @@ export const en = {
     },
   },
   publicShop: {
-    heading: "Customers check free dates themselves",
+    heading: "Customers check available dates themselves",
     points: [
       "No account needed",
-      "Open and booked dates at a glance",
+      "Available and booked dates at a glance",
       "Tap straight into your page chat to book",
     ],
     shotAlt: "Preview of the CosQueue public costume availability dialog showing open vs booked dates and the DM to Book button",
