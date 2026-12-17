@@ -24,6 +24,30 @@
     }
   }
 
+  let dynQueueBounds = null;
+
+  function applyUpcomingBar(el, refMs, startMs, endMs) {
+    const scope = el.closest("[data-upcoming-scope]")?.dataset.upcomingScope;
+    if (!scope) return;
+    el.classList.remove(
+      "app-upcoming-item--bar",
+      "app-upcoming-item--ship",
+      "app-upcoming-item--booked",
+      "app-upcoming-item--return"
+    );
+    if (refMs < startMs || refMs > endMs) return;
+    el.classList.add("app-upcoming-item--bar");
+    if (scope === "public") {
+      el.classList.add("app-upcoming-item--booked");
+    } else if (refMs === startMs) {
+      el.classList.add("app-upcoming-item--ship");
+    } else if (refMs === endMs) {
+      el.classList.add("app-upcoming-item--return");
+    } else {
+      el.classList.add("app-upcoming-item--booked");
+    }
+  }
+
   function hydrateDynamicCalendars() {
     const now = new Date();
     const year = now.getFullYear();
@@ -74,37 +98,28 @@
     });
 
     const todayMs = dayMs(new Date(year, month, todayDate));
+    const DAY_MS = 86400000;
+    dynQueueBounds = { q1S, q1E, q2S, q2E };
 
-    function applyUpcomingBar(el, startMs, endMs) {
-      const scope = el.closest("[data-upcoming-scope]")?.dataset.upcomingScope;
-      if (!scope) return;
-      el.classList.remove(
-        "app-upcoming-item--bar",
-        "app-upcoming-item--ship",
-        "app-upcoming-item--booked",
-        "app-upcoming-item--return"
+    function isCloseFreeDay(t) {
+      if ((t >= q1S && t <= q1E) || (t >= q2S && t <= q2E)) return false;
+      const dist = Math.min(
+        Math.abs(t - q1S),
+        Math.abs(t - q1E),
+        Math.abs(t - q2S),
+        Math.abs(t - q2E)
       );
-      if (todayMs < startMs || todayMs > endMs) return;
-      el.classList.add("app-upcoming-item--bar");
-      if (scope === "public") {
-        el.classList.add("app-upcoming-item--booked");
-      } else if (todayMs === startMs) {
-        el.classList.add("app-upcoming-item--ship");
-      } else if (todayMs === endMs) {
-        el.classList.add("app-upcoming-item--return");
-      } else {
-        el.classList.add("app-upcoming-item--booked");
-      }
+      return dist <= 2 * DAY_MS;
     }
 
     document.querySelectorAll("[data-dyn-q1]").forEach((el) => {
       el.textContent = fmtRange(el.dataset.dynQ1, q1Start, q1End);
-      applyUpcomingBar(el, q1S, q1E);
+      applyUpcomingBar(el, todayMs, q1S, q1E);
     });
 
     document.querySelectorAll("[data-dyn-q2]").forEach((el) => {
       el.textContent = fmtRange(el.dataset.dynQ2, q2Start, q2End);
-      applyUpcomingBar(el, q2S, q2E);
+      applyUpcomingBar(el, todayMs, q2S, q2E);
     });
 
     document.querySelectorAll("[data-dyn-attempt-ship]").forEach((el) => {
@@ -158,8 +173,7 @@
         if (t === q1S || t === q2S) return "app-cal-day app-cal-day--ship";
         if (t === q1E || t === q2E) return "app-cal-day app-cal-day--return";
         if ((t > q1S && t < q1E) || (t > q2S && t < q2E)) return "app-cal-day app-cal-day--booked";
-        if (inCurrentMonth && cellDate.getDate() === todayDate) return "app-cal-day app-cal-day--today";
-        return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
+        return inCurrentMonth ? "app-cal-day app-cal-day--free" : "app-cal-day app-cal-day--muted";
       }
       if (kind === "shop") {
         if (t === q2S) return "app-cal-day app-cal-day--ship app-cal-day--selected-ship";
@@ -172,10 +186,7 @@
         if ((t >= q1S && t <= q1E) || (t >= q2S && t <= q2E)) {
           return inCurrentMonth ? "app-cal-day app-cal-day--booked" : "app-cal-day app-cal-day--booked app-cal-day--muted";
         }
-        if (inCurrentMonth && cellDate.getDate() === todayDate) {
-          return "app-cal-day app-cal-day--today";
-        }
-        return inCurrentMonth ? "app-cal-day" : "app-cal-day app-cal-day--muted";
+        return inCurrentMonth ? "app-cal-day app-cal-day--free" : "app-cal-day app-cal-day--muted";
       }
       if (kind === "close") {
         if (t === q1S || t === closeS) return "app-cal-day app-cal-day--ship";
@@ -212,7 +223,21 @@
         const labelText = String(
           dayNum < 1 ? prevMonthDays + dayNum : dayNum > daysInMonth ? dayNum - daysInMonth : dayNum
         );
-        if (kind === "shop" && (cls.includes("--ship") || cls.includes("--booked") || cls.includes("--return"))) {
+        if ((kind === "hero" || kind === "public") && inCurrentMonth) {
+          const btn = document.createElement("button");
+          btn.type = "button";
+          const t = dayMs(cellDate);
+          const isSelected = t === todayMs;
+          btn.className = `${cls} app-cal-day--clickable${isSelected ? " app-cal-day--selected-active" : ""}`;
+          btn.dataset.calSelectDay = String(t);
+          btn.dataset.calKind = kind;
+          if (kind === "public") {
+            btn.dataset.calClose = String(isCloseFreeDay(t));
+          }
+          btn.setAttribute("aria-pressed", String(isSelected));
+          btn.textContent = labelText;
+          frag.appendChild(btn);
+        } else if (kind === "shop" && (cls.includes("--ship") || cls.includes("--booked") || cls.includes("--return"))) {
           const btn = document.createElement("button");
           btn.type = "button";
           btn.className = `${cls} app-cal-day--clickable`;
@@ -238,6 +263,11 @@
       }
 
       grid.replaceChildren(frag);
+
+      if (kind === "public") {
+        const notice = grid.closest(".app-window")?.querySelector("[data-public-close-notice]");
+        if (notice) notice.hidden = !isCloseFreeDay(todayMs);
+      }
     });
   }
 
@@ -325,6 +355,32 @@
     if (langBtn) {
       const next = langBtn.dataset.setLang === "en" ? "en" : "th";
       applyLang(next, true);
+      return;
+    }
+
+    const selectDayBtn = event.target instanceof Element ? event.target.closest("[data-cal-select-day]") : null;
+    if (selectDayBtn) {
+      const card = selectDayBtn.closest(".app-window");
+      if (!card) return;
+
+      card.querySelectorAll("[data-cal-select-day]").forEach((btn) => {
+        btn.classList.remove("app-cal-day--selected-active");
+        btn.setAttribute("aria-pressed", "false");
+      });
+      selectDayBtn.classList.add("app-cal-day--selected-active");
+      selectDayBtn.setAttribute("aria-pressed", "true");
+
+      const selectedMs = Number(selectDayBtn.dataset.calSelectDay);
+      if (dynQueueBounds) {
+        const { q1S, q1E, q2S, q2E } = dynQueueBounds;
+        card.querySelectorAll("[data-dyn-q1]").forEach((el) => applyUpcomingBar(el, selectedMs, q1S, q1E));
+        card.querySelectorAll("[data-dyn-q2]").forEach((el) => applyUpcomingBar(el, selectedMs, q2S, q2E));
+      }
+
+      if (selectDayBtn.dataset.calKind === "public") {
+        const notice = card.querySelector("[data-public-close-notice]");
+        if (notice) notice.hidden = selectDayBtn.dataset.calClose !== "true";
+      }
       return;
     }
 

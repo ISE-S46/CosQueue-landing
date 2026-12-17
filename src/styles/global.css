@@ -763,6 +763,28 @@ p {
   background: var(--st-return-dot);
 }
 
+.app-close-notice {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  padding: 0.48rem 0.78rem;
+  border-radius: 999px;
+  background: rgba(245, 158, 11, 0.12);
+  border: 1px solid rgba(245, 158, 11, 0.45);
+  color: #fbbf24;
+  font-size: 0.74rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.app-close-notice[hidden] {
+  display: none;
+}
+
+.app-close-notice svg {
+  flex-shrink: 0;
+}
+
 .app-public-legend {
   display: flex;
   align-items: center;
@@ -2382,6 +2404,27 @@ html.js-reveal [data-reveal].is-visible {
 
 .app-cal-day--clickable:active {
   transform: scale(0.95);
+}
+
+.app-cal-day--free {
+  background: transparent;
+  color: var(--app-fg);
+}
+
+.app-cal-day--free.app-cal-day--clickable:hover {
+  background: rgba(255, 255, 255, 0.06);
+  filter: none;
+}
+
+.app-cal-day--free.app-cal-day--selected-active {
+  background: var(--st-free-bg);
+  color: var(--st-free-fg);
+  box-shadow: inset 0 0 0 1.5px var(--st-free-dot);
+}
+
+.app-cal-day--free.app-cal-day--selected-active:hover {
+  background: var(--st-free-bg);
+  filter: brightness(1.12);
 }
 
 .app-cal-day--ship.app-cal-day--selected-active {
