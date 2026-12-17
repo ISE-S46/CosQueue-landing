@@ -69,7 +69,7 @@ You must not use the Service to:
 
 ## 9. Limitation of Liability
 
-To the maximum extent permitted by applicable law, the Provider (including assistants and contractors) is not liable for indirect damages or loss of profit, revenue, customers, or data arising from the use of or inability to use the Service. Our aggregate liability to you will not exceed the amount you paid us in the 12 months preceding the event (for a free service, capped at 1,000 THB).
+To the maximum extent permitted by applicable law, the Provider (including assistants and contractors) is not liable for indirect damages or loss of profit, revenue, customers, or data arising from the use of or inability to use the Service. Our aggregate liability to you will not exceed the amount you paid us in the 12 months preceding the event, or 1,000 THB for free use.
 
 This limitation **does not apply** to damages caused by our willful misconduct or gross negligence, or any liability that cannot be limited or excluded by law.
 
