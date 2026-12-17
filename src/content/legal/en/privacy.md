@@ -2,7 +2,7 @@
 
 ## 1. Data Controller and Contact
 
-[Full Name], acting as an individual, Pathum Thani, Thailand (full postal address for legal notices is available upon request via email) ("we", "us"), provides CosQueue. This Policy explains how we collect, use, and disclose personal data. Contact us regarding personal data at [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com).
+Phoowagone Guergoson, acting as an individual, Pathum Thani, Thailand (full postal address for legal notices is available upon request via email) ("we", "us"), provides CosQueue. This Policy explains how we collect, use, and disclose personal data. Contact us regarding personal data at [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com).
 
 ## 2. Our Role in Handling Data
 
@@ -90,4 +90,4 @@ We may update this Policy. For material changes, we will notify account holders 
 
 ## 13. Contact Us
 
-[Full Name] · [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com) · Pathum Thani, Thailand
+Phoowagone Guergoson · [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com) · Pathum Thani, Thailand
