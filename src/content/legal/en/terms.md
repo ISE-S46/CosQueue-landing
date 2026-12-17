@@ -2,7 +2,7 @@
 
 ## 1. Service Provider and Acceptance of Terms
 
-CosQueue (the "Service") is provided by [Full Name] acting as an individual ("Provider", "we", "us"), contact address [Contact Address], email [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com). By accessing the Service or clicking accept when signing in, you agree to these Terms and the Privacy Policy. If you do not agree, please do not use the Service.
+CosQueue (the "Service") is provided by [Full Name] acting as an individual ("Provider", "we", "us"), Pathum Thani, Thailand (full postal address for legal notices is available upon request via email), email [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com). By accessing the Service or clicking accept when signing in, you agree to these Terms and the Privacy Policy. If you do not agree, please do not use the Service.
 
 ## 2. What the Service Is
 
@@ -95,4 +95,4 @@ If any provision is unenforceable, the remaining provisions stay in effect. Thes
 
 ## 14. Contact Us
 
-[Full Name] · [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com) · [Contact Address]
+[Full Name] · [contact@mail.cosqueue.com](mailto:contact@mail.cosqueue.com) · Pathum Thani, Thailand
